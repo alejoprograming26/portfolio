@@ -1,50 +1,62 @@
-export interface Specialty {
-  id: string;
-  number: string; // e.g. '#01'
-  title: string;
-  tagline: string;
-  description: string;
-  coreStack: string[];
-  highlights?: string[];
-  metric?: string;
-  icon?: 'server' | 'layout' | 'database' | 'cloud';
-}
-
-export interface TechSkill {
-  name: string;
-  category: 'Frontend' | 'Backend' | 'Database' | 'Cloud/DevOps' | 'Tooling';
-  level?: string;
-  iconName?: string;
-}
-
 export interface Project {
   id: string;
-  number: string; // '#01', '#02', etc.
+  index: string; // '01', '02', ...
   title: string;
-  summary: string;
-  impact: string;
-  imageUrl: string;
+  description: string;
   tags: string[];
-  githubUrl: string;
-  liveDemoUrl?: string;
+  codeUrl: string;
+  liveUrl?: string;
   featured?: boolean;
 }
 
-export interface EducationExperienceItem {
+export interface ExperienceItem {
   id: string;
-  period: string; // e.g. '2023 — Present'
-  roleOrDegree: string;
-  institutionOrCompany: string;
-  type: 'experience' | 'education' | 'certification';
-  location?: string;
-  description: string;
-  skills: string[];
+  period: string; // e.g. '2023 — Presente'
+  role: string;
+  company: string;
+  highlight: string;
+}
+
+export interface Technology {
+  name: string;
+  icon: string; // key registered in components/TechIcon.tsx
+}
+
+export interface TechGroup {
+  id: string;
+  label: string;
+  note: string;
+  items: Technology[];
+}
+
+export interface EducationItem {
+  id: string;
+  period: string;
+  title: string;
+  institution: string;
+  detail: string;
+}
+
+export interface Certification {
+  id: string;
+  year: string;
+  name: string;
+  issuer: string;
+}
+
+export interface Principle {
+  title: string;
+  body: string;
+}
+
+export interface Fact {
+  label: string;
+  value: string;
 }
 
 export interface SocialLink {
   name: string;
-  label: string;
   url: string;
-  handle: string;
-  icon: 'github' | 'linkedin' | 'twitter' | 'mail';
+  handle?: string;
+  icon: 'github' | 'linkedin' | 'mail' | 'twitter';
 }

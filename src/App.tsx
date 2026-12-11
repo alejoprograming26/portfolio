@@ -1,44 +1,38 @@
 import { Navbar } from './components/Navbar.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
-import { TechStackMarquee } from './components/TechStackMarquee.tsx';
-import { AboutSection } from './components/AboutSection.tsx';
+import { TechStackSection } from './components/TechStackSection.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
-import { ExperienceSection } from './components/ExperienceSection.tsx';
-import { ContactSection } from './components/ContactSection.tsx';
+import { EducationSection } from './components/EducationSection.tsx';
+import { AboutSection } from './components/AboutSection.tsx';
 import { Footer } from './components/Footer.tsx';
+import { Aurora } from './components/Aurora.tsx';
 
-// Portfolio root application
+// Vercel-style portfolio: hero plus five sections over a drifting blue aurora.
 export function App() {
   return (
-    <div className="min-h-screen bg-black text-zinc-100 selection:bg-lime-400/30 selection:text-lime-200">
-      {/* Background ambient technical grid */}
-      <div className="fixed inset-0 bg-grid-lines opacity-15 pointer-events-none" />
+    <div className="relative isolate min-h-screen bg-canvas text-fg">
+      <Aurora />
 
-      {/* Floating navigation */}
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-canvas"
+      >
+        Saltar al contenido
+      </a>
+
       <Navbar />
 
-      <main className="relative z-10 flex flex-col">
-        {/* 1. Hero with portrait, back-glow halo and #01-#04 specialty selectors */}
-        <HeroSection />
+      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
+        <main id="contenido">
+          <HeroSection />
+          <TechStackSection />
+          <ProjectsSection />
+          <EducationSection />
+          <AboutSection />
+        </main>
 
-        {/* 2. Grayscale Marquee of core tech stack */}
-        <TechStackMarquee />
-
-        {/* 3. Quién Soy (About Me) with editorial headline and active status */}
-        <AboutSection />
-
-        {/* 4. Proyectos (Projects) vertical cards with tech tags and links */}
-        <ProjectsSection />
-
-        {/* 5. Estudios y Experiencia (Education & Experience) tabular timeline */}
-        <ExperienceSection />
-
-        {/* 6. Contáctame (Contact form and channels) */}
-        <ContactSection />
-      </main>
-
-      {/* 7. Minimalist Footer with mono telemetry */}
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }

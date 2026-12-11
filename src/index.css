@@ -1,98 +1,263 @@
 @import "tailwindcss";
 
+@theme {
+  /* Vercel dark system */
+  --color-canvas: #000000;
+  --color-band: #070707;
+  --color-surface: #0a0a0a;
+  --color-surface-hover: #111111;
+  --color-line: #1f1f1f;
+  --color-line-hover: #444444;
+  --color-fg: #ededed;
+  --color-muted: #888888;
+  --color-green: #10b981;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer base {
   :root {
-    --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     color-scheme: dark;
   }
 
-  body {
-    font-family: var(--font-sans);
-    background-color: #000000;
-    color: #f4f4f5;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Visible keyboard focus for every interactive element (WCAG 2.4.7) */
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-fg);
+    color: var(--color-canvas);
+  }
+
+  /* Visible keyboard focus on every interactive element */
   :focus-visible {
-    outline: 2px solid #a3e635;
+    outline: 2px solid var(--color-fg);
     outline-offset: 2px;
   }
 
-  /* Offset anchor targets so the fixed navbar never covers section headings */
+  /* Keep anchor targets clear of the sticky navbar */
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border: 2px solid var(--color-canvas);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-line-hover);
   }
 }
 
-.font-jakarta {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+/* Blue ambient light borrowed from the references, kept deliberately subtle */
+.ambient-blue {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(29, 78, 216, 0.24) 0%,
+    rgba(29, 78, 216, 0.07) 42%,
+    transparent 72%
+  );
 }
 
-/* Technical dot grid and line patterns */
-.bg-dot-grid-subtle {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
+/* ------------------------------------------------------------------ */
+/* Animated blue aurora: fixed backdrop shared by every section        */
+/* ------------------------------------------------------------------ */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.bg-grid-lines {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+.aurora-glow {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+  will-change: transform;
+  animation: aurora-drift 46s ease-in-out infinite alternate;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+.aurora-glow-a {
+  top: -20rem;
+  left: -20rem;
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.3) 0%,
+    rgba(29, 78, 216, 0.1) 40%,
+    transparent 68%
+  );
 }
 
-/* Marquee continuous scroll: the track holds two identical lists, so -50% loops seamlessly */
-@keyframes marquee {
+.aurora-glow-b {
+  top: -22rem;
+  right: -18rem;
+  width: 42rem;
+  height: 42rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(37, 99, 235, 0.06) 42%,
+    transparent 68%
+  );
+  animation-duration: 58s;
+  animation-direction: alternate-reverse;
+  animation-delay: -12s;
+}
+
+.aurora-glow-c {
+  bottom: -24rem;
+  right: -16rem;
+  width: 48rem;
+  height: 48rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.21) 0%,
+    rgba(29, 78, 216, 0.07) 42%,
+    transparent 70%
+  );
+  animation-duration: 64s;
+  animation-delay: -24s;
+}
+
+.aurora-glow-d {
+  bottom: -20rem;
+  left: -22rem;
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(30, 64, 175, 0.14) 0%,
+    rgba(30, 64, 175, 0.04) 45%,
+    transparent 70%
+  );
+  animation-duration: 72s;
+  animation-direction: alternate-reverse;
+  animation-delay: -8s;
+}
+
+@keyframes aurora-drift {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3.5rem, 2.5rem, 0) scale(1.1);
   }
   100% {
+    transform: translate3d(-2.5rem, 4rem, 0) scale(1.04);
+  }
+}
+
+/* Keep small screens closer to black so body text stays high-contrast */
+@media (max-width: 640px) {
+  .aurora-glow {
+    opacity: 0.55;
+  }
+}
+
+/* Blue gradient for the hero role line */
+.text-aurora {
+  background-image: linear-gradient(
+    100deg,
+    #e6eeff 0%,
+    #b4ccff 42%,
+    #6c96ff 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Availability dot: slow, quiet pulse */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+  }
+}
+
+.status-pulse {
+  animation: status-pulse 2.6s ease-in-out infinite;
+}
+
+/* Restrained entrance for the hero only */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Technology carousel: two rows, opposite directions, pause on hover */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
     transform: translateX(-50%);
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 25s linear infinite;
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
 }
 
-.animate-marquee:hover {
+.marquee-track {
+  animation: marquee-left 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-direction="right"] {
+  animation-direction: reverse;
+  animation-duration: 64s;
+}
+
+.marquee:hover .marquee-track {
   animation-play-state: paused;
-}
-
-/* Soft edge fade for the marquee viewport */
-.mask-fade {
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-/* Success overlay entrance */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-fadeIn {
-  animation: fade-in 0.3s ease-out both;
 }
 
 /* Respect users who prefer reduced motion (WCAG 2.3.3) */
@@ -107,5 +272,27 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Freeze the aurora in place rather than animating it */
+  .aurora-glow {
+    animation: none !important;
+  }
+
+  /* Static, wrapped catalog instead of a moving marquee */
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-clone {
+    display: none;
   }
 }

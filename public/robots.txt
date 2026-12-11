@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Portafolio de Alejandro Álvarez

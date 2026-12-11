@@ -1,239 +1,260 @@
 import type {
-  Specialty,
-  TechSkill,
+  Certification,
+  EducationItem,
+  ExperienceItem,
+  Fact,
+  Principle,
   Project,
-  EducationExperienceItem,
   SocialLink,
+  TechGroup,
 } from '../types/portfolio';
 
-export const PERSONAL_INFO = {
-  name: 'Alejandro Alvarez',
-  titlePrefix: "Hola, soy",
-  headlineMain: 'Alejandro',
-  headlineSub: 'Alvarez',
-  role: 'Software Engineer & Full-Stack Developer',
-  quoteTitle: 'Great software should feel invisible.',
-  quoteDescription:
-    'Desde arquitecturas backend de baja latencia hasta interfaces con atención milimétrica al detalle, desarrollo productos digitales resistentes que escalan.',
-  status: 'Available for hire / Disponible para proyectos',
-  statusAvailable: true,
-  aboutEditorial: 'Construyendo experiencias digitales que reducen la complejidad a su máxima elegancia.',
-  aboutBio:
-    'Ingeniero de software enfocado en la convergencia entre rendimiento crítico, código tipado estrictamente y experiencias de usuario fluidas. Mi enfoque combina pragmatismo arquitectónico con una estética minimalista "developer-first".',
-  location: 'Remoto / Global',
-  experienceYears: '+5 años de experiencia',
-  avatarImage: '/alejandro-alvarez.jpg',
+// Replace these sample values with your real links, metrics and dates.
+export const PROFILE = {
+  name: 'Alejandro Álvarez',
+  handle: 'alejandro.alvarez',
+  role: 'Software Engineer',
+  specialty: 'Backend · Full-Stack · IA',
+  status: 'Disponible para nuevos proyectos',
+  subtitle:
+    'Construyo APIs, productos full-stack y sistemas con IA que aguantan producción.',
+  location: 'Caracas, Venezuela · UTC−4',
   email: 'joseale260403@gmail.com',
   githubUrl: 'https://github.com/alejoprograming26',
   githubHandle: 'github.com/alejoprograming26',
+  linkedinUrl: 'https://www.linkedin.com/in/alejandro-alvarez',
 };
 
-export const SPECIALTIES: Specialty[] = [
+export const TECH_GROUPS: TechGroup[] = [
   {
-    id: 'backend',
-    number: '#01',
-    title: 'Arquitectura Backend',
-    tagline: 'Sistemas distribuidos y APIs resilientes',
-    description:
-      'Diseño de servicios desacoplados, pipelines de datos en tiempo real y microservicios orientados a alto rendimiento y tolerancia a fallos.',
-    coreStack: ['Node.js', 'Go', 'Express / Fastify', 'gRPC', 'REST APIs'],
-    highlights: [
-      'Microservicios desacoplados de alto rendimiento',
-      'Protocolos REST y gRPC con tipado estricto',
-      'Control de concurrencia y tolerancia a fallos',
+    id: 'lenguajes',
+    label: 'Lenguajes',
+    note: 'El vocabulario base para backend, datos y tooling.',
+    items: [
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'Python', icon: 'python' },
+      { name: 'Go', icon: 'go' },
+      { name: 'Rust', icon: 'rust' },
     ],
-    metric: 'Latencia p99 < 15ms',
-    icon: 'server',
   },
   {
     id: 'frontend',
-    number: '#02',
-    title: 'Frontend & UI Craft',
-    tagline: 'Interfaces de precisión y micro-interacciones',
-    description:
-      'Desarrollo de aplicaciones web ultra-rápidas con React 19, TypeScript y Tailwind CSS con accesibilidad WCAG e interactividad pulida.',
-    coreStack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Next.js'],
-    highlights: [
-      'Renderizado a 60 FPS con componentes modulares',
-      'Sistemas de diseño basados en tokens de color',
-      'Cumplimiento de estándares de accesibilidad WCAG 2.2 AA',
+    label: 'Frontend',
+    note: 'Interfaces rápidas, accesibles y sin dependencias de más.',
+    items: [
+      { name: 'React', icon: 'react' },
+      { name: 'Next.js', icon: 'nextdotjs' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+      { name: 'Vite', icon: 'vite' },
+      { name: 'Astro', icon: 'astro' },
     ],
-    metric: '100% Type-Safe & 60 FPS',
-    icon: 'layout',
   },
   {
-    id: 'databases',
-    number: '#03',
-    title: 'Bases de Datos & Cache',
-    tagline: 'Modelado relacional y capas de memoria',
-    description:
-      'Esquemas optimizados, indexación avanzada, transacciones atómicas seguras y estrategias de caching distribuido con Redis.',
-    coreStack: ['PostgreSQL', 'Redis', 'Prisma / Drizzle', 'MongoDB'],
-    highlights: [
-      'Modelado de datos normalizado con integridad referencial',
-      'Caché distribuida de baja latencia con Redis',
-      'Optimización de consultas complejas y pools de conexiones',
+    id: 'backend',
+    label: 'Backend & APIs',
+    note: 'Servicios tipados, contratos estables y colas que no se caen.',
+    items: [
+      { name: 'Node.js', icon: 'nodedotjs' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'GraphQL', icon: 'graphql' },
+      { name: 'Prisma', icon: 'prisma' },
+      { name: 'Redis', icon: 'redis' },
     ],
-    metric: 'Consultas sub-milisegundo',
-    icon: 'database',
   },
   {
-    id: 'cloud-apis',
-    number: '#04',
-    title: 'Cloud & DevOps',
-    tagline: 'Infraestructura contenerizada y CI/CD',
-    description:
-      'Automatización de despliegues, observabilidad continua, containerización con Docker y arquitecturas serverless en la nube.',
-    coreStack: ['Docker', 'AWS / Vercel', 'GitHub Actions', 'Linux', 'Cloudflare'],
-    highlights: [
-      'Pipelines CI/CD automatizados y reproducibles',
-      'Contenedores optimizados multi-stage con Docker',
-      'Despliegues en el edge con cero tiempo de inactividad',
+    id: 'datos',
+    label: 'Datos',
+    note: 'Modelado relacional, caché y búsqueda vectorial.',
+    items: [
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Supabase', icon: 'supabase' },
+      { name: 'SQLite', icon: 'sqlite' },
     ],
-    metric: 'Zero-Downtime Deployments',
-    icon: 'cloud',
   },
-];
-
-export const TECH_STACK: TechSkill[] = [
-  { name: 'React 19', category: 'Frontend' },
-  { name: 'TypeScript', category: 'Frontend' },
-  { name: 'Next.js', category: 'Frontend' },
-  { name: 'Tailwind CSS', category: 'Frontend' },
-  { name: 'Node.js', category: 'Backend' },
-  { name: 'PostgreSQL', category: 'Database' },
-  { name: 'Redis', category: 'Database' },
-  { name: 'Docker', category: 'Cloud/DevOps' },
-  { name: 'GraphQL', category: 'Backend' },
-  { name: 'Go', category: 'Backend' },
-  { name: 'Vite', category: 'Tooling' },
-  { name: 'Linux', category: 'Cloud/DevOps' },
+  {
+    id: 'ia',
+    label: 'IA aplicada',
+    note: 'RAG, embeddings y evaluación de respuestas en producción.',
+    items: [
+      { name: 'OpenAI', icon: 'openai' },
+      { name: 'Claude', icon: 'claude' },
+      { name: 'LangChain', icon: 'langchain' },
+      { name: 'Hugging Face', icon: 'huggingface' },
+      { name: 'PyTorch', icon: 'pytorch' },
+      { name: 'Ollama', icon: 'ollama' },
+    ],
+  },
+  {
+    id: 'infra',
+    label: 'Infra & DevOps',
+    note: 'Despliegues reproducibles, observabilidad y coste bajo control.',
+    items: [
+      { name: 'Docker', icon: 'docker' },
+      { name: 'AWS', icon: 'aws' },
+      { name: 'Vercel', icon: 'vercel' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'Terraform', icon: 'terraform' },
+      { name: 'Linux', icon: 'linux' },
+      { name: 'Cloudflare', icon: 'cloudflare' },
+    ],
+  },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'apigateway',
-    number: '#01',
-    title: 'HyperScale Edge Gateway',
-    summary: 'Reverse proxy y API gateway de alta concurrencia con limitador de tasa adaptativo.',
-    impact: 'Reducción de latencia p99 en un 42% y soporte para +15k solicitudes simultáneas.',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-    tags: ['Node.js', 'TypeScript', 'Redis', 'Docker'],
-    githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://demo.example.com',
+    id: 'atlas-rag',
+    index: '01',
+    title: 'Atlas RAG',
+    description:
+      'RAG con búsqueda híbrida, reranking y citas verificables. p95 de 180 ms sobre 2M documentos.',
+    tags: ['Python', 'FastAPI', 'pgvector', 'OpenAI'],
+    codeUrl: 'https://github.com/alejoprograming26',
+    liveUrl: 'https://example.com',
     featured: true,
   },
   {
-    id: 'chronoflow',
-    number: '#02',
-    title: 'Chrono Flow Studio',
-    summary: 'Sistema de diseño y canvas interactivo para modelado de flujos de trabajo de ingeniería.',
-    impact: 'Adoptado por equipos de producto con renderizado a 60 FPS sobre WebGL/Canvas.',
-    imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://demo.example.com',
-    featured: true,
+    id: 'edge-gateway',
+    index: '02',
+    title: 'Edge Gateway',
+    description:
+      'API gateway en Go con rate limiting adaptativo; p99 < 15 ms y 15k req/s.',
+    tags: ['Go', 'Redis', 'gRPC', 'Docker'],
+    codeUrl: 'https://github.com/alejoprograming26',
+    liveUrl: 'https://example.com',
   },
   {
-    id: 'datapulse',
-    number: '#03',
-    title: 'DataPulse Metric Engine',
-    summary: 'Motor analítico en tiempo real para observabilidad de microservicios y métricas de infraestructura.',
-    impact: 'Procesamiento de 2.5M de eventos por minuto con retención y agregación en caliente.',
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
-    tags: ['PostgreSQL', 'Node.js', 'Redis', 'WebSockets'],
-    githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://demo.example.com',
-    featured: true,
+    id: 'pulse-metrics',
+    index: '03',
+    title: 'Pulse Metrics',
+    description:
+      'Observabilidad en tiempo real con agregación en caliente y alertas; 2.5M eventos/min.',
+    tags: ['Node.js', 'PostgreSQL', 'WebSockets', 'Redis'],
+    codeUrl: 'https://github.com/alejoprograming26',
+    liveUrl: 'https://example.com',
   },
   {
-    id: 'cloudvault',
-    number: '#04',
-    title: 'KubeVault Deploy Orchestrator',
-    summary: 'CLI y dashboard minimalista para sincronización declarativa de variables de entorno y secrets.',
-    impact: 'Cero filtraciones en CI/CD y despliegues criptográficamente firmados.',
-    imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
-    tags: ['Go', 'Docker', 'AWS', 'Security'],
-    githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://demo.example.com',
-    featured: false,
+    id: 'semantic-cache',
+    index: '04',
+    title: 'Semantic Cache',
+    description:
+      'Caché semántica para respuestas LLM; −42% de coste y p95 de 90 ms.',
+    tags: ['TypeScript', 'Redis', 'OpenAI', 'Docker'],
+    codeUrl: 'https://github.com/alejoprograming26',
+    liveUrl: 'https://example.com',
   },
 ];
 
-export const EDUCATION_AND_EXPERIENCE: EducationExperienceItem[] = [
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'edu-1',
+    period: '2020 — 2025',
+    title: 'Ingeniería de Sistemas',
+    institution: 'Formación universitaria',
+    detail: 'Algoritmos, bases de datos, redes y arquitectura de software.',
+  },
+  {
+    id: 'edu-2',
+    period: '2023',
+    title: 'Full-Stack Engineering',
+    institution: 'Programa intensivo',
+    detail: 'React, Node.js y PostgreSQL aplicados a un producto en producción.',
+  },
+];
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    id: 'cert-1',
+    year: '2025',
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+  },
+  {
+    id: 'cert-2',
+    year: '2024',
+    name: 'Machine Learning Specialization',
+    issuer: 'DeepLearning.AI',
+  },
+  {
+    id: 'cert-3',
+    year: '2023',
+    name: 'Meta Front-End Developer',
+    issuer: 'Meta',
+  },
+];
+
+export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'exp-1',
     period: '2023 — Presente',
-    roleOrDegree: 'Senior Full-Stack Engineer',
-    institutionOrCompany: 'Vortex Cloud Technologies',
-    type: 'experience',
-    location: 'Remoto',
-    description:
-      'Liderazgo en la modernización de servicios centrales, migración a arquitectura distribuida con TypeScript y optimización de latencias p95 en APIs críticas.',
-    skills: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
+    role: 'Senior Full-Stack Engineer',
+    company: 'Vortex Cloud',
+    highlight:
+      'Migré servicios críticos a TypeScript y reduje p95 de 320 ms a 110 ms.',
   },
   {
     id: 'exp-2',
     period: '2021 — 2023',
-    roleOrDegree: 'Frontend Engineer & UI Specialist',
-    institutionOrCompany: 'Nexus Software Labs',
-    type: 'experience',
-    location: 'Híbrido',
-    description:
-      'Desarrollo de un sistema de diseño modular utilizado por más de 12 equipos internos. Creación de componentes accesibles y dashboards interactivos.',
-    skills: ['React', 'Tailwind CSS', 'TypeScript', 'Web Performance'],
+    role: 'Frontend Engineer',
+    company: 'Nexus Labs',
+    highlight:
+      'Diseñé un sistema de componentes adoptado por 12 equipos de producto.',
   },
   {
-    id: 'edu-1',
-    period: '2017 — 2021',
-    roleOrDegree: 'Grado en Ingeniería de Software',
-    institutionOrCompany: 'Universidad Política',
-    type: 'education',
-    location: 'Facultad de Informática',
-    description:
-      'Especialización en sistemas distribuidos, estructuras de datos avanzadas, algoritmia y bases de datos relacionales.',
-    skills: ['Algoritmos', 'Estructuras de Datos', 'Redes', 'Sistemas Operativos'],
+    id: 'exp-3',
+    period: '2019 — 2021',
+    role: 'Backend Engineer',
+    company: 'Freelance',
+    highlight:
+      'APIs Node.js/PostgreSQL para tres productos SaaS en producción.',
+  },
+];
+
+export const ABOUT = {
+  lead: 'Empecé automatizando tareas de la universidad con scripts. Hoy diseño APIs, datos y sistemas de IA que corren en producción.',
+  body: 'Aprendo construyendo: cada tecnología nueva termina en un proyecto desplegado, medido y documentado.',
+};
+
+export const PRINCIPLES: Principle[] = [
+  {
+    title: 'Aprendizaje continuo',
+    body: 'Una tecnología nueva por trimestre, aplicada a un proyecto real.',
   },
   {
-    id: 'cert-1',
-    period: '2023',
-    roleOrDegree: 'AWS Certified Solutions Architect & Cloud Security',
-    institutionOrCompany: 'Amazon Web Services',
-    type: 'certification',
-    description:
-      'Validación en diseño de arquitecturas cloud tolerantes a fallos, redes VPC privadas y automatización de infraestructura.',
-    skills: ['AWS', 'Cloud Architecture', 'Security', 'Scalability'],
+    title: 'Fundamentos primero',
+    body: 'Redes, SQL y sistemas explican el rendimiento mejor que la última librería.',
   },
+  {
+    title: 'Medir, luego decidir',
+    body: 'p95, coste y tasa de error guían el trabajo; las corazonadas no.',
+  },
+];
+
+export const FACTS: Fact[] = [
+  { label: 'Base', value: 'Caracas, Venezuela · UTC−4' },
+  { label: 'Enfoque', value: 'Backend, datos e IA' },
+  { label: 'Aprendiendo', value: 'Rust y sistemas distribuidos' },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'GitHub',
-    label: 'github.com/alejoprograming26',
-    url: 'https://github.com/alejoprograming26',
-    handle: '@alejoprograming26',
+    url: PROFILE.githubUrl,
+    handle: PROFILE.githubHandle.replace('https://', ''),
     icon: 'github',
   },
   {
     name: 'LinkedIn',
-    label: 'linkedin.com/in/developer',
-    url: 'https://linkedin.com',
-    handle: 'in/developer',
+    url: PROFILE.linkedinUrl,
+    handle: 'in/alejandro-alvarez',
     icon: 'linkedin',
   },
   {
-    name: 'X (Twitter)',
-    label: 'x.com/developer',
-    url: 'https://twitter.com',
-    handle: '@developer_dev',
-    icon: 'twitter',
-  },
-  {
-    name: 'Email Directo',
-    label: 'joseale260403@gmail.com',
-    url: 'mailto:joseale260403@gmail.com',
-    handle: 'joseale260403@gmail.com',
+    name: 'Email',
+    url: `mailto:${PROFILE.email}`,
+    handle: PROFILE.email,
     icon: 'mail',
   },
 ];
