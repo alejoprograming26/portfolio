@@ -1,4 +1,4 @@
-import { ABOUT, EXPERIENCE, FACTS, PRINCIPLES } from '../data/portfolioData';
+import { ABOUT, FACTS, PRINCIPLES } from '../data/portfolioData';
 import { Section } from './Section';
 
 export const AboutSection = () => {
@@ -68,37 +68,6 @@ export const AboutSection = () => {
               </div>
             ))}
           </dl>
-        </div>
-      </div>
-
-      <div className="mt-4 rounded-lg border border-line bg-surface/40 p-6 sm:p-8 lg:p-10">
-        <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          Trayectoria
-        </h3>
-
-        <div className="mt-4">
-          {EXPERIENCE.map((item) => (
-            <article
-              key={item.id}
-              className="grid grid-cols-1 gap-1 border-b border-line py-5 first:border-t sm:grid-cols-[8rem_1fr] sm:gap-6 last:border-b-0"
-            >
-              <span className="font-mono text-[11px] text-[#808080]">
-                {item.period}
-              </span>
-              <div>
-                <h4 className="text-sm font-medium tracking-[-0.01em] text-fg">
-                  {item.role}{' '}
-                  <span className="text-[#808080]" aria-hidden="true">
-                    ·
-                  </span>{' '}
-                  <span className="text-muted">{item.company}</span>
-                </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {item.highlight}
-                </p>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </Section>

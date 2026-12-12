@@ -23,7 +23,7 @@ export const SectionHeader = ({
           />
           <span className="text-[#a9c1ff]">{kicker}</span>
         </p>
-        <h2 className="mt-4 text-[clamp(2.5rem,6vw,4rem)] font-medium leading-[0.92] tracking-[-0.045em] text-fg">
+        <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] font-medium leading-[0.95] tracking-[-0.04em] text-fg">
           {label}
         </h2>
       </div>
