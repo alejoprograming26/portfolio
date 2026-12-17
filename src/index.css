@@ -52,14 +52,17 @@
   ::-webkit-scrollbar {
     width: 10px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--color-canvas);
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--color-line);
     border: 2px solid var(--color-canvas);
     border-radius: 9999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-line-hover);
   }
@@ -67,12 +70,10 @@
 
 /* Blue ambient light borrowed from the references, kept deliberately subtle */
 .ambient-blue {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(29, 78, 216, 0.24) 0%,
-    rgba(29, 78, 216, 0.07) 42%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(37, 99, 235, 0.32) 0%,
+      rgba(29, 78, 216, 0.11) 42%,
+      transparent 72%);
 }
 
 /* ------------------------------------------------------------------ */
@@ -89,7 +90,7 @@
 .aurora-glow {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.8;
   will-change: transform;
   animation: aurora-drift 46s ease-in-out infinite alternate;
 }
@@ -99,12 +100,10 @@
   left: -20rem;
   width: 46rem;
   height: 46rem;
-  background: radial-gradient(
-    circle at center,
-    rgba(37, 99, 235, 0.3) 0%,
-    rgba(29, 78, 216, 0.1) 40%,
-    transparent 68%
-  );
+  background: radial-gradient(circle at center,
+      rgba(37, 99, 235, 0.38) 0%,
+      rgba(29, 78, 216, 0.14) 42%,
+      transparent 70%);
 }
 
 .aurora-glow-b {
@@ -112,12 +111,10 @@
   right: -18rem;
   width: 42rem;
   height: 42rem;
-  background: radial-gradient(
-    circle at center,
-    rgba(59, 130, 246, 0.16) 0%,
-    rgba(37, 99, 235, 0.06) 42%,
-    transparent 68%
-  );
+  background: radial-gradient(circle at center,
+      rgba(59, 130, 246, 0.24) 0%,
+      rgba(37, 99, 235, 0.09) 44%,
+      transparent 70%);
   animation-duration: 58s;
   animation-direction: alternate-reverse;
   animation-delay: -12s;
@@ -128,12 +125,10 @@
   right: -16rem;
   width: 48rem;
   height: 48rem;
-  background: radial-gradient(
-    circle at center,
-    rgba(37, 99, 235, 0.21) 0%,
-    rgba(29, 78, 216, 0.07) 42%,
-    transparent 70%
-  );
+  background: radial-gradient(circle at center,
+      rgba(37, 99, 235, 0.3) 0%,
+      rgba(29, 78, 216, 0.11) 44%,
+      transparent 72%);
   animation-duration: 64s;
   animation-delay: -24s;
 }
@@ -143,12 +138,10 @@
   left: -22rem;
   width: 40rem;
   height: 40rem;
-  background: radial-gradient(
-    circle at center,
-    rgba(30, 64, 175, 0.14) 0%,
-    rgba(30, 64, 175, 0.04) 45%,
-    transparent 70%
-  );
+  background: radial-gradient(circle at center,
+      rgba(37, 99, 235, 0.21) 0%,
+      rgba(30, 64, 175, 0.07) 46%,
+      transparent 72%);
   animation-duration: 72s;
   animation-direction: alternate-reverse;
   animation-delay: -8s;
@@ -158,9 +151,11 @@
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   50% {
     transform: translate3d(3.5rem, 2.5rem, 0) scale(1.1);
   }
+
   100% {
     transform: translate3d(-2.5rem, 4rem, 0) scale(1.04);
   }
@@ -175,12 +170,10 @@
 
 /* Blue gradient for the hero role line */
 .text-aurora {
-  background-image: linear-gradient(
-    100deg,
-    #e6eeff 0%,
-    #b4ccff 42%,
-    #6c96ff 100%
-  );
+  background-image: linear-gradient(100deg,
+      #e6eeff 0%,
+      #b4ccff 42%,
+      #6c96ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -188,10 +181,12 @@
 
 /* Availability dot: slow, quiet pulse */
 @keyframes status-pulse {
+
   0%,
   100% {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
   }
+
   50% {
     box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
   }
@@ -207,6 +202,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -222,6 +218,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -230,20 +227,16 @@
 .marquee {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 3rem,
-    #000 calc(100% - 3rem),
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 3rem,
-    #000 calc(100% - 3rem),
-    transparent 100%
-  );
+  mask-image: linear-gradient(to right,
+      transparent 0,
+      #000 3rem,
+      #000 calc(100% - 3rem),
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0,
+      #000 3rem,
+      #000 calc(100% - 3rem),
+      transparent 100%);
 }
 
 .marquee-track {

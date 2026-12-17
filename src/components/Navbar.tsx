@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { ArrowUpRight, Home, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Conocimientos', href: '#conocimientos' },
@@ -31,9 +30,11 @@ export const Navbar = () => {
       >
         <a
           href="#inicio"
-          className="font-mono text-[13px] font-medium tracking-tight text-fg transition-colors hover:text-white"
+          aria-label="Inicio"
+          title="Inicio"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
         >
-          {PROFILE.handle}
+          <Home className="h-4 w-4" strokeWidth={1.5} />
         </a>
 
         <div className="hidden items-center gap-1 md:flex">

@@ -57,13 +57,10 @@ export const TechStackSection = () => {
       meta={`${TOTAL} tecnologías`}
     >
       <div className="flex flex-col gap-1">
-        {ROWS.map((row, index) => (
-          <MarqueeRow
-            key={index}
-            items={row}
-            direction={index === 0 ? 'left' : 'right'}
-          />
-        ))}
+        {ROWS.map((row, index) => {
+          const direction = index === 0 ? 'left' : 'right';
+          return <MarqueeRow key={direction} items={row} direction={direction} />;
+        })}
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
