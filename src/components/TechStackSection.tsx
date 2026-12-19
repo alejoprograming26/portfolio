@@ -11,12 +11,12 @@ const ROWS = [
 ];
 
 const Chip = ({ name, icon }: Technology) => (
-  <span className="group mr-2 flex shrink-0 items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 transition-colors duration-200 hover:border-[#3b82f6]/40 hover:bg-surface-hover">
+  <span className="group mr-2 flex shrink-0 items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 transition-colors duration-200 hover:border-line-hover hover:bg-surface-hover">
     <TechIcon
       icon={icon}
       className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
     />
-    <span className="whitespace-nowrap font-mono text-[11px] text-[#c7c7c7]">
+    <span className="whitespace-nowrap font-mono text-[11px] font-medium text-fg">
       {name}
     </span>
   </span>
@@ -67,13 +67,13 @@ export const TechStackSection = () => {
         {TECH_GROUPS.map((group) => (
           <article
             key={group.id}
-            className="rounded-lg border border-line bg-surface/40 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#3b82f6]/35 hover:bg-surface hover:shadow-[0_0_60px_-24px_rgba(37,99,235,0.6)]"
+            className="rounded-lg border border-line bg-surface/60 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)]"
           >
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="text-sm font-medium tracking-[-0.01em] text-fg">
                 {group.label}
               </h3>
-              <span className="font-mono text-[10px] text-[#808080]">
+              <span className="font-mono text-[10px] font-medium text-muted">
                 {String(group.items.length).padStart(2, '0')}
               </span>
             </div>
@@ -86,13 +86,13 @@ export const TechStackSection = () => {
               {group.items.map((item) => (
                 <li
                   key={item.icon}
-                  className="group flex items-center gap-2 rounded-md border border-line bg-canvas px-2.5 py-1.5 transition-[border-color,background-color] duration-200 hover:border-[#3b82f6]/40 hover:bg-surface-hover"
+                  className="group flex items-center gap-2 rounded-md border border-line bg-canvas px-2.5 py-1.5 transition-[border-color,background-color] duration-200 hover:border-line-hover hover:bg-surface-hover"
                 >
                   <TechIcon
                     icon={item.icon}
                     className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110"
                   />
-                  <span className="font-mono text-[11px] text-[#c7c7c7]">
+                  <span className="font-mono text-[11px] font-medium text-fg">
                     {item.name}
                   </span>
                 </li>

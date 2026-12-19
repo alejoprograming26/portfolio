@@ -17,13 +17,13 @@ export const HeroSection = () => {
             className="status-pulse h-1.5 w-1.5 rounded-full bg-green"
             aria-hidden="true"
           />
-          <span className="font-mono text-[11px] text-[#aaaaaa]">
+          <span className="font-mono text-[11px] text-muted">
             {PROFILE.status}
           </span>
         </div>
 
         <h1
-          className="reveal mt-6 max-w-3xl text-[clamp(2.75rem,7.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-white"
+          className="reveal mt-6 max-w-3xl text-[clamp(2.75rem,7.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-fg"
           style={{ animationDelay: '40ms' }}
         >
           <span className="block">{PROFILE.name}</span>
@@ -45,7 +45,7 @@ export const HeroSection = () => {
         >
           <a
             href="#proyectos"
-            className="group inline-flex h-9 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-canvas transition-[background-color,box-shadow] duration-200 hover:bg-white hover:shadow-[0_0_45px_-8px_rgba(59,130,246,0.7)]"
+            className="group inline-flex h-9 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-canvas transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.55)]"
           >
             Ver proyectos
             <ArrowRight
@@ -56,7 +56,7 @@ export const HeroSection = () => {
 
           <a
             href="#contacto"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-[#333333] bg-canvas px-4 text-[13px] text-fg transition-colors duration-200 hover:border-line-hover hover:bg-surface"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-canvas px-4 text-[13px] text-fg transition-colors duration-200 hover:border-line-hover hover:bg-surface"
           >
             Contacto
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -89,8 +89,6 @@ export const HeroSection = () => {
           className="reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
           style={{ animationDelay: '160ms' }}
         >
-          <span>{PROFILE.location}</span>
-          <span className="h-px w-6 bg-line" aria-hidden="true" />
           <span>{PROFILE.specialty}</span>
         </div>
       </div>

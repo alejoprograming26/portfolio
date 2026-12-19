@@ -15,13 +15,13 @@ export const SectionHeader = ({
   return (
     <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
-          <span className="text-[#6f9cff]">{index}</span>
+        <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em]">
+          <span className="text-accent">{index}</span>
           <span
-            className="h-px w-6 bg-gradient-to-r from-[#3b82f6] to-transparent"
+            className="h-px w-6 bg-gradient-to-r from-accent to-transparent"
             aria-hidden="true"
           />
-          <span className="text-[#a9c1ff]">{kicker}</span>
+          <span className="text-accent-soft">{kicker}</span>
         </p>
         <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] font-medium leading-[0.95] tracking-[-0.04em] text-fg">
           {label}

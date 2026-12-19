@@ -15,12 +15,12 @@ export const ProjectsSection = () => {
         {PROJECTS.map((project) => (
           <article
             key={project.id}
-            className={`group flex flex-col rounded-lg border border-line bg-surface/40 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#3b82f6]/35 hover:bg-surface hover:shadow-[0_0_70px_-26px_rgba(37,99,235,0.6)] sm:p-8 ${
+            className={`group flex flex-col rounded-lg border border-line bg-surface/60 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_60px_-26px_rgba(37,99,235,0.45)] sm:p-8 ${
               project.featured ? 'lg:col-span-3' : ''
             }`}
           >
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[11px] text-[#808080]">
+              <span className="font-mono text-[11px] font-medium text-muted">
                 {project.index}.
               </span>
               {project.featured && (
@@ -49,7 +49,7 @@ export const ProjectsSection = () => {
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[10px] text-[#a3a3a3] transition-colors duration-200 group-hover:border-[#333333]"
+                    className="rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[10px] font-medium text-muted transition-colors duration-200 group-hover:border-line-hover"
                   >
                     {tag}
                   </li>

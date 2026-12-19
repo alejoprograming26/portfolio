@@ -18,7 +18,7 @@ export const PROFILE = {
   status: 'Disponible para nuevos proyectos',
   subtitle:
     'Construyo APIs, productos full-stack y sistemas con IA que aguantan producción.',
-  location: 'Caracas, Venezuela · UTC−4',
+  location: '',
   email: 'joseale260403@gmail.com',
   githubUrl: 'https://github.com/alejoprograming26',
   githubHandle: 'github.com/alejoprograming26',
@@ -150,38 +150,40 @@ export const PROJECTS: Project[] = [
 export const EDUCATION: EducationItem[] = [
   {
     id: 'edu-1',
-    period: '2020 — 2025',
+    period: '2021 — 2026',
     title: 'Ingeniería de Sistemas',
     institution: 'Formación universitaria',
-    detail: 'Algoritmos, bases de datos, redes y arquitectura de software.',
-  },
-  {
-    id: 'edu-2',
-    period: '2023',
-    title: 'Full-Stack Engineering',
-    institution: 'Programa intensivo',
-    detail: 'React, Node.js y PostgreSQL aplicados a un producto en producción.',
+    detail:
+      'Formación enfocada en el diseño, desarrollo y gestión de sistemas de software, infraestructura y datos.',
+    highlights: [
+      'Algoritmos y estructuras de datos',
+      'Bases de datos y modelado',
+      'Redes y sistemas operativos',
+      'Arquitectura e ingeniería de software',
+      'Sistemas distribuidos',
+      'Gestión de proyectos TI',
+    ],
   },
 ];
 
 export const CERTIFICATIONS: Certification[] = [
   {
     id: 'cert-1',
-    year: '2025',
-    name: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
+    year: '01',
+    name: 'Diseño Gráfico',
+    issuer: 'Cemprroza',
   },
   {
     id: 'cert-2',
-    year: '2024',
-    name: 'Machine Learning Specialization',
-    issuer: 'DeepLearning.AI',
+    year: '02',
+    name: 'Ingeniería de datos en AWS: Fundamentos',
+    issuer: 'Amazon Web Services',
   },
   {
     id: 'cert-3',
-    year: '2023',
-    name: 'Meta Front-End Developer',
-    issuer: 'Meta',
+    year: '03',
+    name: 'AWS Cloud Quest: Profesional de la nube',
+    issuer: 'Amazon Web Services',
   },
 ];
 
@@ -213,8 +215,8 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 export const ABOUT = {
-  lead: 'Empecé automatizando tareas de la universidad con scripts. Hoy diseño APIs, datos y sistemas de IA que corren en producción.',
-  body: 'Aprendo construyendo: cada tecnología nueva termina en un proyecto desplegado, medido y documentado.',
+  lead: 'Disponible para trabajar en remoto.',
+  body: '',
 };
 
 export const PRINCIPLES: Principle[] = [
@@ -233,7 +235,6 @@ export const PRINCIPLES: Principle[] = [
 ];
 
 export const FACTS: Fact[] = [
-  { label: 'Base', value: 'Caracas, Venezuela · UTC−4' },
   { label: 'Enfoque', value: 'Backend, datos e IA' },
   { label: 'Aprendiendo', value: 'Rust y sistemas distribuidos' },
 ];

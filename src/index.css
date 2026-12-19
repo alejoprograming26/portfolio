@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Vercel dark system */
+  /* Vercel dark system (default) */
   --color-canvas: #000000;
   --color-band: #070707;
   --color-surface: #0a0a0a;
@@ -10,6 +10,8 @@
   --color-line-hover: #444444;
   --color-fg: #ededed;
   --color-muted: #888888;
+  --color-accent: #60a5fa;
+  --color-accent-soft: #93c5fd;
   --color-green: #10b981;
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -19,6 +21,21 @@
 @layer base {
   :root {
     color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-canvas: #fafafa;
+    --color-band: #f4f4f5;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f4f4f5;
+    --color-line: #e4e4e7;
+    --color-line-hover: #a1a1aa;
+    --color-fg: #09090b;
+    --color-muted: #52525b;
+    --color-accent: #2563eb;
+    --color-accent-soft: #1d4ed8;
+    --color-green: #059669;
   }
 
   html {
@@ -31,6 +48,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition: background-color 200ms ease, color 180ms ease;
   }
 
   ::selection {
@@ -68,16 +86,36 @@
   }
 }
 
-/* Blue ambient light borrowed from the references, kept deliberately subtle */
+/* Subtle blue ambient light for the hero */
 .ambient-blue {
-  background: radial-gradient(ellipse at center,
-      rgba(37, 99, 235, 0.32) 0%,
-      rgba(29, 78, 216, 0.11) 42%,
-      transparent 72%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(29, 78, 216, 0.22) 0%,
+    rgba(29, 78, 216, 0.06) 42%,
+    transparent 72%
+  );
+}
+
+:root[data-theme="light"] .ambient-blue {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(37, 99, 235, 0.03) 42%,
+    transparent 72%
+  );
+}
+
+/* Adaptive brand icon colors for dark and light modes */
+.tech-icon {
+  color: var(--icon-dark);
+}
+
+:root[data-theme="light"] .tech-icon {
+  color: var(--icon-light);
 }
 
 /* ------------------------------------------------------------------ */
-/* Animated blue aurora: fixed backdrop shared by every section        */
+/* Animated blue aurora: quiet backdrop shared by every section        */
 /* ------------------------------------------------------------------ */
 .aurora {
   position: fixed;
@@ -90,7 +128,7 @@
 .aurora-glow {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.8;
+  opacity: 0.52;
   will-change: transform;
   animation: aurora-drift 46s ease-in-out infinite alternate;
 }
@@ -98,23 +136,27 @@
 .aurora-glow-a {
   top: -20rem;
   left: -20rem;
-  width: 46rem;
-  height: 46rem;
-  background: radial-gradient(circle at center,
-      rgba(37, 99, 235, 0.38) 0%,
-      rgba(29, 78, 216, 0.14) 42%,
-      transparent 70%);
+  width: 44rem;
+  height: 44rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.28) 0%,
+    rgba(29, 78, 216, 0.09) 42%,
+    transparent 68%
+  );
 }
 
 .aurora-glow-b {
   top: -22rem;
   right: -18rem;
-  width: 42rem;
-  height: 42rem;
-  background: radial-gradient(circle at center,
-      rgba(59, 130, 246, 0.24) 0%,
-      rgba(37, 99, 235, 0.09) 44%,
-      transparent 70%);
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(37, 99, 235, 0.06) 44%,
+    transparent 68%
+  );
   animation-duration: 58s;
   animation-direction: alternate-reverse;
   animation-delay: -12s;
@@ -123,12 +165,14 @@
 .aurora-glow-c {
   bottom: -24rem;
   right: -16rem;
-  width: 48rem;
-  height: 48rem;
-  background: radial-gradient(circle at center,
-      rgba(37, 99, 235, 0.3) 0%,
-      rgba(29, 78, 216, 0.11) 44%,
-      transparent 72%);
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.2) 0%,
+    rgba(29, 78, 216, 0.07) 44%,
+    transparent 70%
+  );
   animation-duration: 64s;
   animation-delay: -24s;
 }
@@ -136,15 +180,21 @@
 .aurora-glow-d {
   bottom: -20rem;
   left: -22rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle at center,
-      rgba(37, 99, 235, 0.21) 0%,
-      rgba(30, 64, 175, 0.07) 46%,
-      transparent 72%);
+  width: 38rem;
+  height: 38rem;
+  background: radial-gradient(
+    circle at center,
+    rgba(30, 64, 175, 0.15) 0%,
+    rgba(30, 64, 175, 0.05) 46%,
+    transparent 70%
+  );
   animation-duration: 72s;
   animation-direction: alternate-reverse;
   animation-delay: -8s;
+}
+
+:root[data-theme="light"] .aurora-glow {
+  opacity: 0.28;
 }
 
 @keyframes aurora-drift {
@@ -161,27 +211,36 @@
   }
 }
 
-/* Keep small screens closer to black so body text stays high-contrast */
 @media (max-width: 640px) {
   .aurora-glow {
-    opacity: 0.55;
+    opacity: 0.35;
   }
 }
 
 /* Blue gradient for the hero role line */
 .text-aurora {
-  background-image: linear-gradient(100deg,
-      #e6eeff 0%,
-      #b4ccff 42%,
-      #6c96ff 100%);
+  background-image: linear-gradient(
+    100deg,
+    #e6eeff 0%,
+    #b4ccff 42%,
+    #6c96ff 100%
+  );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
+:root[data-theme="light"] .text-aurora {
+  background-image: linear-gradient(
+    100deg,
+    #1e3a8a 0%,
+    #1d4ed8 46%,
+    #0284c7 100%
+  );
+}
+
 /* Availability dot: slow, quiet pulse */
 @keyframes status-pulse {
-
   0%,
   100% {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
@@ -227,16 +286,20 @@
 .marquee {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right,
-      transparent 0,
-      #000 3rem,
-      #000 calc(100% - 3rem),
-      transparent 100%);
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0,
-      #000 3rem,
-      #000 calc(100% - 3rem),
-      transparent 100%);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
+  );
 }
 
 .marquee-track {
@@ -267,12 +330,10 @@
     transition-duration: 0.01ms !important;
   }
 
-  /* Freeze the aurora in place rather than animating it */
   .aurora-glow {
     animation: none !important;
   }
 
-  /* Static, wrapped catalog instead of a moving marquee */
   .marquee {
     mask-image: none;
     -webkit-mask-image: none;

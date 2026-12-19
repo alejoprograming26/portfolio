@@ -87,7 +87,7 @@ export const Footer = () => {
           <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="break-all text-2xl font-medium tracking-[-0.03em] text-fg transition-colors duration-200 hover:text-white sm:text-4xl"
+              className="break-all text-2xl font-medium tracking-[-0.03em] text-fg transition-opacity duration-200 hover:opacity-75 sm:text-4xl"
             >
               {PROFILE.email}
             </a>
@@ -129,7 +129,7 @@ export const Footer = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface/40 px-3 font-mono text-[11px] text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
+                    className="group inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface/60 px-3 font-mono text-[11px] text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
                   >
                     <Icon className="h-3.5 w-3.5" />
                     {link.name}
@@ -159,7 +159,6 @@ export const Footer = () => {
         </span>
 
         <div className="flex items-center gap-3">
-          <span>React · TypeScript · Tailwind</span>
           <button
             type="button"
             onClick={scrollToTop}

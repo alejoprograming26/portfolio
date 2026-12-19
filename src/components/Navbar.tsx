@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Home, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Home, Menu, Moon, Sun, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Conocimientos', href: '#conocimientos' },
@@ -12,6 +12,19 @@ const MENU_ID = 'mobile-menu';
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#000000');
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +36,7 @@ export const Navbar = () => {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-canvas/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
       <nav
         className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8"
         aria-label="Navegación principal"
@@ -50,9 +63,28 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+            aria-pressed={theme === 'light'}
+            aria-label={
+              theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+            }
+            title={
+              theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+            }
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4" strokeWidth={1.5} />
+            ) : (
+              <Moon className="h-4 w-4" strokeWidth={1.5} />
+            )}
+          </button>
+
           <a
             href="#contacto"
-            className="group hidden h-8 items-center gap-1.5 rounded-md bg-fg px-3 text-[13px] font-medium text-canvas transition-colors duration-200 hover:bg-white md:inline-flex"
+            className="group hidden h-8 items-center gap-1.5 rounded-md bg-fg px-3 text-[13px] font-medium text-canvas transition-opacity duration-200 hover:opacity-90 md:inline-flex"
           >
             Hablemos
             <ArrowUpRight

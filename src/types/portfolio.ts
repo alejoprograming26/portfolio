@@ -35,6 +35,7 @@ export interface EducationItem {
   title: string;
   institution: string;
   detail: string;
+  highlights?: string[];
 }
 
 export interface Certification {
@@ -42,6 +43,7 @@ export interface Certification {
   year: string;
   name: string;
   issuer: string;
+  image?: string;
 }
 
 export interface Principle {

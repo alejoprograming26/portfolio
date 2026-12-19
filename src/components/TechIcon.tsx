@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import {
   siAstro,
   siAmazonwebservices,
@@ -77,20 +78,34 @@ const ICONS: Record<string, SimpleIconData> = {
 };
 
 /**
- * Brand colors are accurate, but a few logos are almost black.
- * Lift those toward white so they stay legible on a black canvas.
+ * Compute readable icon colors for both dark and light backgrounds.
+ * Dark-mode lifts near-black icons toward white; light-mode darkens near-white
+ * icons so logos like Next.js, Rust, Ollama, Prisma, and OpenAI stay sharp.
  */
-const readableBrandColor = (hex: string) => {
+const normalizeHex = (hex: string) => (hex.startsWith('#') ? hex : `#${hex}`);
+
+const parseRgb = (hex: string): [number, number, number] | null => {
   const value = hex.replace('#', '');
-  if (value.length !== 6) return '#EDEDED';
+  if (value.length !== 6) return null;
+  return [
+    Number.parseInt(value.slice(0, 2), 16),
+    Number.parseInt(value.slice(2, 4), 16),
+    Number.parseInt(value.slice(4, 6), 16),
+  ];
+};
 
-  const r = Number.parseInt(value.slice(0, 2), 16);
-  const g = Number.parseInt(value.slice(2, 4), 16);
-  const b = Number.parseInt(value.slice(4, 6), 16);
-  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+const getLuminance = (r: number, g: number, b: number) =>
+  (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
-  if (luminance < 0.06) return '#EDEDED';
-  if (luminance >= 0.22) return hex;
+const readableDarkColor = (hex: string) => {
+  const normalized = normalizeHex(hex);
+  const rgb = parseRgb(normalized);
+  if (!rgb) return '#F1F5F9';
+  const [r, g, b] = rgb;
+  const luminance = getLuminance(r, g, b);
+
+  if (luminance < 0.06) return '#F1F5F9';
+  if (luminance >= 0.22) return normalized;
 
   const lift = (channel: number) =>
     Math.round(channel + (255 - channel) * 0.55)
@@ -100,23 +115,46 @@ const readableBrandColor = (hex: string) => {
   return `#${lift(r)}${lift(g)}${lift(b)}`;
 };
 
+const readableLightColor = (hex: string) => {
+  const normalized = normalizeHex(hex);
+  const rgb = parseRgb(normalized);
+  if (!rgb) return '#0F172A';
+  const [r, g, b] = rgb;
+  const luminance = getLuminance(r, g, b);
+
+  if (luminance > 0.78) return '#1E293B';
+  if (luminance <= 0.55) return normalized;
+
+  const darken = (channel: number) =>
+    Math.round(channel * 0.62)
+      .toString(16)
+      .padStart(2, '0');
+
+  return `#${darken(r)}${darken(g)}${darken(b)}`;
+};
+
 interface TechIconProps {
   icon: string;
   className?: string;
 }
 
-/** Official brand mark rendered in its original brand color. */
+/** Official brand mark rendered with adaptive contrast for light and dark modes. */
 export const TechIcon = ({ icon, className }: TechIconProps) => {
   const data = ICONS[icon];
   if (!data) return null;
+
+  const style = {
+    '--icon-dark': readableDarkColor(data.hex),
+    '--icon-light': readableLightColor(data.hex),
+  } as CSSProperties;
 
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"
-      style={{ color: readableBrandColor(data.hex) }}
-      className={className}
+      style={style}
+      className={`tech-icon ${className ?? ''}`}
     >
       <path d={data.path} fill="currentColor" />
     </svg>

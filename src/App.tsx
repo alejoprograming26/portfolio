@@ -10,7 +10,7 @@ import { Aurora } from './components/Aurora.tsx';
 // Vercel-style portfolio: hero plus five sections over a drifting blue aurora.
 export function App() {
   return (
-    <div className="relative isolate min-h-screen bg-canvas text-fg">
+    <div className="relative isolate min-h-screen text-fg">
       <Aurora />
 
       <a
