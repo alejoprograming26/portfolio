@@ -6,9 +6,14 @@ import { EducationSection } from './components/EducationSection.tsx';
 import { AboutSection } from './components/AboutSection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { Aurora } from './components/Aurora.tsx';
+import { LanguageProvider } from './context/LanguageContext.tsx';
+import { useLanguage } from './context/useLanguage.ts';
+import { getPortfolioContent } from './data/portfolioData.ts';
 
-// Vercel-style portfolio: hero plus five sections over a drifting blue aurora.
-export function App() {
+function PortfolioLayout() {
+  const { lang } = useLanguage();
+  const content = getPortfolioContent(lang);
+
   return (
     <div className="relative isolate min-h-screen text-fg">
       <Aurora />
@@ -17,7 +22,7 @@ export function App() {
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-canvas"
       >
-        Saltar al contenido
+        {content.skipToContent}
       </a>
 
       <Navbar />
@@ -34,6 +39,15 @@ export function App() {
         <Footer />
       </div>
     </div>
+  );
+}
+
+// Vercel-style portfolio: hero plus five sections over a drifting blue aurora.
+export function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioLayout />
+    </LanguageProvider>
   );
 }
 

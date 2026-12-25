@@ -9,14 +9,6 @@ export interface Project {
   featured?: boolean;
 }
 
-export interface ExperienceItem {
-  id: string;
-  period: string; // e.g. '2023 — Presente'
-  role: string;
-  company: string;
-  highlight: string;
-}
-
 export interface Technology {
   name: string;
   icon: string; // key registered in components/TechIcon.tsx
@@ -44,16 +36,12 @@ export interface Certification {
   name: string;
   issuer: string;
   image?: string;
+  badge?: 'aws-data';
 }
 
 export interface Principle {
   title: string;
   body: string;
-}
-
-export interface Fact {
-  label: string;
-  value: string;
 }
 
 export interface SocialLink {

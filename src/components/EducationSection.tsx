@@ -1,24 +1,41 @@
-import { Image as ImageIcon } from 'lucide-react';
-import { CERTIFICATIONS, EDUCATION } from '../data/portfolioData';
+import { useEffect, useState } from 'react';
+import { Image as ImageIcon, X } from 'lucide-react';
+import { useLanguage } from '../context/useLanguage';
+import { getPortfolioContent } from '../data/portfolioData';
+import type { Certification } from '../types/portfolio';
+import { AwsDataBadge } from './AwsDataBadge';
 import { Section } from './Section';
 
 export const EducationSection = () => {
+  const { lang } = useLanguage();
+  const { educationSection } = getPortfolioContent(lang);
+  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedCert]);
+
   return (
     <Section
       id="estudios"
       index="03"
-      kicker="Formación y certificaciones"
-      label="Estudios"
-      meta="Base académica"
+      kicker={educationSection.kicker}
+      label={educationSection.label}
+      meta={educationSection.meta}
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <article className="rounded-lg border border-line bg-surface/60 p-6 sm:p-8">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            Formación
+            {educationSection.formationHeading}
           </h3>
 
           <ul className="mt-7 space-y-8">
-            {EDUCATION.map((item) => (
+            {educationSection.education.map((item) => (
               <li key={item.id}>
                 <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
                   {item.period}
@@ -50,11 +67,11 @@ export const EducationSection = () => {
 
         <article className="rounded-lg border border-line bg-surface/60 p-6 sm:p-8">
           <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            Certificaciones
+            {educationSection.certificationsHeading}
           </h3>
 
           <ul className="mt-6 space-y-3">
-            {CERTIFICATIONS.map((cert) => (
+            {educationSection.certifications.map((cert) => (
               <li
                 key={cert.id}
                 className="group flex items-center gap-4 rounded-lg border border-line bg-canvas/70 p-3 transition-[border-color,background-color] duration-200 hover:border-line-hover hover:bg-surface sm:p-3.5"
@@ -63,7 +80,7 @@ export const EducationSection = () => {
                   {cert.image ? (
                     <img
                       src={cert.image}
-                      alt={`Certificado ${cert.name}`}
+                      alt={`${educationSection.certificateAltPrefix} ${cert.name}`}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
@@ -82,9 +99,32 @@ export const EducationSection = () => {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <span className="font-mono text-[10px] font-medium text-accent">
-                    {cert.year}
-                  </span>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-mono text-[10px] font-medium text-accent">
+                      {cert.year}
+                    </span>
+
+                    {cert.badge === 'aws-data' && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCert(cert)}
+                        aria-label={
+                          lang === 'es'
+                            ? `Ampliar insignia de ${cert.name}`
+                            : `Enlarge ${cert.name} badge`
+                        }
+                        title={
+                          lang === 'es'
+                            ? 'Toca para ampliar'
+                            : 'Click to enlarge'
+                        }
+                        className="-mt-0.5 shrink-0 cursor-pointer rounded-md p-0.5 transition-transform duration-200 hover:scale-110 active:scale-95"
+                      >
+                        <AwsDataBadge lang={lang} className="h-8 w-8" />
+                      </button>
+                    )}
+                  </div>
+
                   <h4 className="mt-0.5 text-sm font-medium tracking-[-0.01em] text-fg transition-colors duration-200 group-hover:text-accent">
                     {cert.name}
                   </h4>
@@ -95,6 +135,37 @@ export const EducationSection = () => {
           </ul>
         </article>
       </div>
+
+      {selectedCert?.badge === 'aws-data' && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCert.name}
+          onClick={() => setSelectedCert(null)}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative flex w-full max-w-xs flex-col items-center rounded-xl border border-line bg-surface p-6 text-center shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCert(null)}
+              aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+            >
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <AwsDataBadge lang={lang} className="mt-2 h-52 w-52 sm:h-60 sm:w-60" />
+
+            <h4 className="mt-4 text-sm font-medium text-fg">
+              {selectedCert.name}
+            </h4>
+            <p className="mt-1 text-xs text-muted">{selectedCert.issuer}</p>
+          </div>
+        </div>
+      )}
     </Section>
   );
 };

@@ -1,8 +1,12 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { PROFILE } from '../data/portfolioData';
+import { useLanguage } from '../context/useLanguage';
+import { getPortfolioContent } from '../data/portfolioData';
 
 export const HeroSection = () => {
+  const { lang } = useLanguage();
+  const { profile, hero } = getPortfolioContent(lang);
+
   return (
     <section id="inicio" className="relative overflow-hidden">
       {/* Focused blue halo behind the headline */}
@@ -18,7 +22,7 @@ export const HeroSection = () => {
             aria-hidden="true"
           />
           <span className="font-mono text-[11px] text-muted">
-            {PROFILE.status}
+            {profile.status}
           </span>
         </div>
 
@@ -26,9 +30,9 @@ export const HeroSection = () => {
           className="reveal mt-6 max-w-3xl text-[clamp(2.75rem,7.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-fg"
           style={{ animationDelay: '40ms' }}
         >
-          <span className="block">{PROFILE.name}</span>
+          <span className="block">{profile.name}</span>
           <span className="mt-1 block text-[0.62em] font-medium tracking-[-0.02em] text-aurora">
-            {PROFILE.role}
+            {profile.role}
           </span>
         </h1>
 
@@ -36,7 +40,7 @@ export const HeroSection = () => {
           className="reveal mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base"
           style={{ animationDelay: '80ms' }}
         >
-          {PROFILE.subtitle}
+          {profile.subtitle}
         </p>
 
         <div
@@ -47,7 +51,7 @@ export const HeroSection = () => {
             href="#proyectos"
             className="group inline-flex h-9 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-canvas transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.55)]"
           >
-            Ver proyectos
+            {hero.viewProjects}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={1.5}
@@ -58,13 +62,13 @@ export const HeroSection = () => {
             href="#contacto"
             className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-canvas px-4 text-[13px] text-fg transition-colors duration-200 hover:border-line-hover hover:bg-surface"
           >
-            Contacto
+            {hero.contact}
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </a>
 
           <div className="flex items-center gap-2.5 sm:ml-1">
             <a
-              href={PROFILE.githubUrl}
+              href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
@@ -74,7 +78,7 @@ export const HeroSection = () => {
             </a>
 
             <a
-              href={PROFILE.linkedinUrl}
+              href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
@@ -89,7 +93,7 @@ export const HeroSection = () => {
           className="reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
           style={{ animationDelay: '160ms' }}
         >
-          <span>{PROFILE.specialty}</span>
+          <span>{profile.specialty}</span>
         </div>
       </div>
     </section>

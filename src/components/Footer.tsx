@@ -1,7 +1,8 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterXIcon } from './BrandIcons';
-import { PROFILE, SOCIAL_LINKS } from '../data/portfolioData';
+import { useLanguage } from '../context/useLanguage';
+import { getPortfolioContent, SOCIAL_LINKS } from '../data/portfolioData';
 import type { SocialLink } from '../types/portfolio';
 import { SectionHeader } from './SectionHeader';
 
@@ -25,6 +26,8 @@ const scrollToTop = () => {
 };
 
 export const Footer = () => {
+  const { lang } = useLanguage();
+  const { profile, footer } = getPortfolioContent(lang);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -38,7 +41,7 @@ export const Footer = () => {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       return;
     } catch {
@@ -47,7 +50,7 @@ export const Footer = () => {
     }
 
     const field = document.createElement('textarea');
-    field.value = PROFILE.email;
+    field.value = profile.email;
     field.setAttribute('readonly', '');
     field.style.position = 'fixed';
     field.style.opacity = '0';
@@ -60,7 +63,7 @@ export const Footer = () => {
     if (copiedWithFallback) {
       setCopied(true);
     } else {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.location.href = `mailto:${profile.email}`;
     }
   };
 
@@ -74,22 +77,22 @@ export const Footer = () => {
       <div className="relative">
         <SectionHeader
           index="05"
-          kicker="Construyamos algo"
-          label="Contacto"
-          meta="Respuesta < 24 h"
+          kicker={footer.kicker}
+          label={footer.label}
+          meta={footer.meta}
         />
 
         <div className="mt-10 sm:mt-12">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            Email directo
+            {footer.directEmail}
           </p>
 
           <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <a
-              href={`mailto:${PROFILE.email}`}
+              href={`mailto:${profile.email}`}
               className="break-all text-2xl font-medium tracking-[-0.03em] text-fg transition-opacity duration-200 hover:opacity-75 sm:text-4xl"
             >
-              {PROFILE.email}
+              {profile.email}
             </a>
 
             <button
@@ -100,24 +103,23 @@ export const Footer = () => {
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-green" strokeWidth={1.5} />
-                  Copied
+                  {footer.copied}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  Copiar
+                  {footer.copy}
                 </>
               )}
             </button>
 
             <span className="sr-only" role="status" aria-live="polite">
-              {copied ? 'Email copiado al portapapeles' : ''}
+              {copied ? footer.copiedAnnouncement : ''}
             </span>
           </div>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-            Disponible para roles senior, consultoría técnica y productos con
-            foco en backend o IA.
+            {footer.availability}
           </p>
 
           <ul className="mt-8 flex flex-wrap gap-2">
@@ -155,7 +157,7 @@ export const Footer = () => {
         </span>
 
         <span>
-          © {new Date().getFullYear()} {PROFILE.name}
+          © {new Date().getFullYear()} {profile.name}
         </span>
 
         <div className="flex items-center gap-3">
@@ -163,7 +165,7 @@ export const Footer = () => {
             type="button"
             onClick={scrollToTop}
             className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
-            aria-label="Volver arriba"
+            aria-label={footer.backToTop}
           >
             <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
           </button>

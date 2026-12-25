@@ -1,18 +1,22 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/portfolioData';
+import { useLanguage } from '../context/useLanguage';
+import { getPortfolioContent } from '../data/portfolioData';
 import { Section } from './Section';
 
 export const ProjectsSection = () => {
+  const { lang } = useLanguage();
+  const { projectsSection } = getPortfolioContent(lang);
+
   return (
     <Section
       id="proyectos"
       index="02"
-      kicker="Trabajo seleccionado"
-      label="Proyectos"
-      meta={`${PROJECTS.length} proyectos`}
+      kicker={projectsSection.kicker}
+      label={projectsSection.label}
+      meta={`${projectsSection.items.length} ${projectsSection.metaSuffix}`}
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
+        {projectsSection.items.map((project) => (
           <article
             key={project.id}
             className={`group flex flex-col rounded-lg border border-line bg-surface/60 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_60px_-26px_rgba(37,99,235,0.45)] sm:p-8 ${
@@ -25,7 +29,7 @@ export const ProjectsSection = () => {
               </span>
               {project.featured && (
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-green">
-                  Destacado
+                  {projectsSection.featured}
                 </span>
               )}
             </div>
@@ -66,7 +70,8 @@ export const ProjectsSection = () => {
                   Code
                   <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
                   <span className="sr-only">
-                    de {project.title} (se abre en una pestaña nueva)
+                    {projectsSection.newTabPrefix} {project.title}{' '}
+                    {projectsSection.newTabSuffix}
                   </span>
                 </a>
 
@@ -80,7 +85,8 @@ export const ProjectsSection = () => {
                     Live
                     <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
                     <span className="sr-only">
-                      de {project.title} (se abre en una pestaña nueva)
+                      {projectsSection.newTabPrefix} {project.title}{' '}
+                      {projectsSection.newTabSuffix}
                     </span>
                   </a>
                 )}
