@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import { GithubIcon, WhatsappIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
 import { getPortfolioContent } from '../data/portfolioData';
 
@@ -78,13 +78,13 @@ export const HeroSection = () => {
             </a>
 
             <a
-              href={profile.linkedinUrl}
+              href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
-              aria-label="LinkedIn"
+              aria-label="WhatsApp"
             >
-              <LinkedinIcon className="h-4 w-4" />
+              <WhatsappIcon className="h-4 w-4" />
             </a>
           </div>
         </div>

@@ -2,9 +2,12 @@ export interface Project {
   id: string;
   index: string; // '01', '02', ...
   title: string;
+  subtitle?: string;
   description: string;
+  image?: string;
   tags: string[];
-  codeUrl: string;
+  techIcons?: Technology[];
+  codeUrl?: string;
   liveUrl?: string;
   featured?: boolean;
 }
@@ -18,6 +21,7 @@ export interface TechGroup {
   id: string;
   label: string;
   note: string;
+  highlights?: string[];
   items: Technology[];
 }
 
@@ -48,5 +52,5 @@ export interface SocialLink {
   name: string;
   url: string;
   handle?: string;
-  icon: 'github' | 'linkedin' | 'mail' | 'twitter';
+  icon: 'github' | 'whatsapp' | 'mail' | 'twitter';
 }

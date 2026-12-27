@@ -6,19 +6,24 @@ import type { Certification } from '../types/portfolio';
 import { AwsDataBadge } from './AwsDataBadge';
 import { Section } from './Section';
 
+type PreviewState =
+  | { type: 'badge'; cert: Certification }
+  | { type: 'image'; cert: Certification }
+  | null;
+
 export const EducationSection = () => {
   const { lang } = useLanguage();
   const { educationSection } = getPortfolioContent(lang);
-  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const [preview, setPreview] = useState<PreviewState>(null);
 
   useEffect(() => {
-    if (!selectedCert) return;
+    if (!preview) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedCert(null);
+      if (event.key === 'Escape') setPreview(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedCert]);
+  }, [preview]);
 
   return (
     <Section
@@ -76,8 +81,20 @@ export const EducationSection = () => {
                 key={cert.id}
                 className="group flex items-center gap-4 rounded-lg border border-line bg-canvas/70 p-3 transition-[border-color,background-color] duration-200 hover:border-line-hover hover:bg-surface sm:p-3.5"
               >
-                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md border border-line bg-surface transition-[transform,border-color] duration-300 group-hover:scale-[1.04] group-hover:border-line-hover sm:h-16 sm:w-24">
-                  {cert.image ? (
+                {cert.image ? (
+                  <button
+                    type="button"
+                    onClick={() => setPreview({ type: 'image', cert })}
+                    aria-label={
+                      lang === 'es'
+                        ? `Ver certificado ${cert.name}`
+                        : `View ${cert.name} certificate`
+                    }
+                    title={
+                      lang === 'es' ? 'Toca para ampliar' : 'Click to enlarge'
+                    }
+                    className="relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line bg-surface transition-[transform,border-color] duration-300 group-hover:scale-[1.04] group-hover:border-line-hover sm:h-16 sm:w-24"
+                  >
                     <img
                       src={cert.image}
                       alt={`${educationSection.certificateAltPrefix} ${cert.name}`}
@@ -85,7 +102,9 @@ export const EducationSection = () => {
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
-                  ) : (
+                  </button>
+                ) : (
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md border border-line bg-surface transition-[transform,border-color] duration-300 group-hover:scale-[1.04] group-hover:border-line-hover sm:h-16 sm:w-24">
                     <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-muted transition-colors duration-300 group-hover:text-accent">
                       <ImageIcon
                         className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
@@ -95,8 +114,8 @@ export const EducationSection = () => {
                         Cert
                       </span>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
@@ -107,7 +126,7 @@ export const EducationSection = () => {
                     {cert.badge === 'aws-data' && (
                       <button
                         type="button"
-                        onClick={() => setSelectedCert(cert)}
+                        onClick={() => setPreview({ type: 'badge', cert })}
                         aria-label={
                           lang === 'es'
                             ? `Ampliar insignia de ${cert.name}`
@@ -136,33 +155,46 @@ export const EducationSection = () => {
         </article>
       </div>
 
-      {selectedCert?.badge === 'aws-data' && (
+      {preview && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={selectedCert.name}
-          onClick={() => setSelectedCert(null)}
+          aria-label={preview.cert.name}
+          onClick={() => setPreview(null)}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative flex w-full max-w-xs flex-col items-center rounded-xl border border-line bg-surface p-6 text-center shadow-2xl"
+            className={`relative flex w-full flex-col items-center rounded-xl border border-line bg-surface p-6 text-center shadow-2xl ${
+              preview.type === 'image' ? 'max-w-2xl' : 'max-w-xs'
+            }`}
           >
             <button
               type="button"
-              onClick={() => setSelectedCert(null)}
+              onClick={() => setPreview(null)}
               aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
-              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface/90 text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <AwsDataBadge lang={lang} className="mt-2 h-52 w-52 sm:h-60 sm:w-60" />
+            {preview.type === 'badge' ? (
+              <AwsDataBadge
+                lang={lang}
+                className="mt-2 h-52 w-52 sm:h-60 sm:w-60"
+              />
+            ) : (
+              <img
+                src={preview.cert.image}
+                alt={`${educationSection.certificateAltPrefix} ${preview.cert.name}`}
+                className="mt-2 max-h-[70vh] w-full rounded-md border border-line object-contain"
+              />
+            )}
 
             <h4 className="mt-4 text-sm font-medium text-fg">
-              {selectedCert.name}
+              {preview.cert.name}
             </h4>
-            <p className="mt-1 text-xs text-muted">{selectedCert.issuer}</p>
+            <p className="mt-1 text-xs text-muted">{preview.cert.issuer}</p>
           </div>
         </div>
       )}

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterXIcon } from './BrandIcons';
+import { GithubIcon, TwitterXIcon, WhatsappIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
 import { getPortfolioContent, SOCIAL_LINKS } from '../data/portfolioData';
 import type { SocialLink } from '../types/portfolio';
@@ -13,7 +13,7 @@ const SOCIAL_ICONS: Record<
   ComponentType<{ className?: string }>
 > = {
   github: GithubIcon,
-  linkedin: LinkedinIcon,
+  whatsapp: WhatsappIcon,
   twitter: TwitterXIcon,
   mail: Mail,
 };

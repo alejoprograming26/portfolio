@@ -5,12 +5,12 @@ import { Section } from './Section';
 import { TechIcon } from './TechIcon';
 
 const Chip = ({ name, icon }: Technology) => (
-  <span className="group mr-2 flex shrink-0 items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 transition-colors duration-200 hover:border-line-hover hover:bg-surface-hover">
+  <span className="group mr-2 flex shrink-0 items-center gap-2 rounded-md border border-line/70 bg-transparent px-3 py-2 transition-[background-color,border-color] duration-200 hover:border-line-hover hover:bg-surface">
     <TechIcon
       icon={icon}
-      className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
+      className="h-4 w-4 opacity-45 grayscale transition-[opacity,filter,transform] duration-200 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0"
     />
-    <span className="whitespace-nowrap font-mono text-[11px] font-medium text-fg">
+    <span className="whitespace-nowrap font-mono text-[11px] font-medium text-muted transition-colors duration-200 group-hover:text-fg">
       {name}
     </span>
   </span>
@@ -66,34 +66,59 @@ export const TechStackSection = () => {
         })}
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {tech.groups.map((group) => (
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {tech.groups.map((group, groupIndex) => (
           <article
             key={group.id}
-            className="rounded-lg border border-line bg-surface/60 p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)]"
+            className="flex flex-col justify-between rounded-lg border border-line bg-surface/60 p-5 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)] sm:p-6"
           >
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-sm font-medium tracking-[-0.01em] text-fg">
-                {group.label}
-              </h3>
-              <span className="font-mono text-[10px] font-medium text-muted">
-                {String(group.items.length).padStart(2, '0')}
-              </span>
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-[10px] font-medium text-accent">
+                    {String(groupIndex + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-sm font-medium tracking-[-0.01em] text-fg">
+                    {group.label}
+                  </h3>
+                </div>
+
+                <span className="font-mono text-[10px] font-medium text-muted">
+                  {String(group.items.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                {group.note}
+              </p>
+
+              {group.highlights && group.highlights.length > 0 && (
+                <ul className="mt-4 space-y-1.5">
+                  {group.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-muted"
+                    >
+                      <span
+                        className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-              {group.note}
-            </p>
-
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+            <ul className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
               {group.items.map((item) => (
                 <li
                   key={item.icon}
-                  className="group flex items-center gap-2 rounded-md border border-line bg-canvas px-2.5 py-1.5 transition-[border-color,background-color] duration-200 hover:border-line-hover hover:bg-surface-hover"
+                  className="group inline-flex items-center gap-2 rounded-md border border-line bg-canvas px-2.5 py-1.5 transition-[border-color,background-color] duration-200 hover:border-line-hover hover:bg-surface-hover"
                 >
                   <TechIcon
                     icon={item.icon}
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
                   />
                   <span className="font-mono text-[11px] font-medium text-fg">
                     {item.name}
