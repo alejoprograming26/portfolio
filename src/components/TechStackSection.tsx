@@ -3,6 +3,7 @@ import { getPortfolioContent } from '../data/portfolioData';
 import type { Technology } from '../types/portfolio';
 import { Section } from './Section';
 import { TechIcon } from './TechIcon';
+import { TiltCard } from './TiltCard';
 
 const Chip = ({ name, icon }: Technology) => (
   <span className="group mr-2 flex shrink-0 items-center gap-2 rounded-md border border-line/70 bg-transparent px-3 py-2 transition-[background-color,border-color] duration-200 hover:border-line-hover hover:bg-surface">
@@ -68,10 +69,12 @@ export const TechStackSection = () => {
 
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
         {tech.groups.map((group, groupIndex) => (
-          <article
+          <TiltCard
             key={group.id}
-            className="flex flex-col justify-between rounded-lg border border-line bg-surface/60 p-5 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)] sm:p-6"
+            maxTilt={5}
+            className="rounded-lg border border-line bg-surface/60 p-5 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)] sm:p-6"
           >
+            <div className="flex flex-1 flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -126,7 +129,8 @@ export const TechStackSection = () => {
                 </li>
               ))}
             </ul>
-          </article>
+            </div>
+          </TiltCard>
         ))}
       </div>
     </Section>

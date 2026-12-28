@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Image as ImageIcon, X } from 'lucide-react';
+import { ArrowUpRight, Image as ImageIcon, Maximize2, X } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
 import { getPortfolioContent } from '../data/portfolioData';
 import type { Project } from '../types/portfolio';
 import { Section } from './Section';
 import { TechIcon } from './TechIcon';
+import { TiltCard } from './TiltCard';
 
 export const ProjectsSection = () => {
   const { lang } = useLanguage();
@@ -34,9 +35,10 @@ export const ProjectsSection = () => {
     >
       <div className="flex flex-col gap-3.5">
         {projectsSection.items.map((project) => (
-          <article
+          <TiltCard
             key={project.id}
-            className="group rounded-lg border border-line bg-surface/60 p-4 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-26px_rgba(37,99,235,0.45)] sm:p-5"
+            maxTilt={4}
+            className="group rounded-lg border border-line bg-surface/60 p-4 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-26px_rgba(37,99,235,0.45)] sm:p-5"
           >
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
               {/* Project image slot */}
@@ -53,15 +55,21 @@ export const ProjectsSection = () => {
                     title={
                       lang === 'es' ? 'Toca para ampliar' : 'Click to enlarge'
                     }
-                    className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-line bg-canvas transition-[border-color] duration-200 group-hover:border-line-hover"
+                    className="group/img relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-md border border-line bg-canvas transition-[border-color,box-shadow] duration-200 hover:border-line-hover hover:shadow-[0_0_24px_-8px_rgba(37,99,235,0.45)]"
                   >
                     <img
                       src={project.image}
                       alt={project.title}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.03]"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-2 right-2 inline-flex h-6 w-6 items-center justify-center rounded-md border border-line bg-canvas/80 text-fg opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover/img:opacity-100"
+                    >
+                      <Maximize2 className="h-3 w-3" strokeWidth={1.5} />
+                    </span>
                   </button>
                 ) : (
                   <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-line bg-canvas/60 text-muted transition-colors duration-200 group-hover:border-line-hover">
@@ -166,7 +174,7 @@ export const ProjectsSection = () => {
                 </div>
               </div>
             </div>
-          </article>
+          </TiltCard>
         ))}
       </div>
 

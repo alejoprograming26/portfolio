@@ -228,6 +228,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
             'Sistema Integral de Gestión, Seguimiento y Análisis Estadístico Nutricional',
           description:
             'Plataforma desarrollada para el Instituto Nacional de Nutrición (Estado Lara, Venezuela). Diseñada para la transcripción ágil, seguimiento territorial jerárquico y análisis estadístico en tiempo real de la vulnerabilidad nutricional e indicadores clave de salud.',
+          image: '/proyectos/inn.jpeg',
           tags: [],
           techIcons: [
             { name: 'Laravel 12', icon: 'laravel' },
@@ -249,6 +250,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
           subtitle: 'Landing page informativa y de registro para evento en vivo',
           description:
             'Landing page diseñada para la masterclass en vivo Gobierna tus macros, enfocada en enseñar a calcular macronutrientes y armar platos equilibrados para pérdida de grasa o aumento de masa muscular.',
+          image: '/proyectos/masterclass.png',
           tags: [],
           techIcons: [
             { name: 'React 19', icon: 'react' },
@@ -268,6 +270,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
             'Sistema Integral de Gestión de Pedidos, Cocina, Caja y Delivery',
           description:
             'Plataforma full-stack en tiempo real para la operación de restaurante: toma de pedidos, despacho en cocina y delivery, control de caja, panel administrativo con gráficas de ventas, exportación de reportes (PDF/Excel) y autenticación segura.',
+          image: '/proyectos/pizzeria.png',
           tags: [],
           techIcons: [
             { name: 'React 19', icon: 'react' },
@@ -453,6 +456,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
             'Comprehensive Nutritional Management, Tracking & Statistical Analysis System',
           description:
             'Platform developed for the National Institute of Nutrition (Lara State, Venezuela). Built for fast data entry, hierarchical territorial tracking, and real-time statistical analysis of nutritional vulnerability and key health indicators.',
+          image: '/proyectos/inn.jpeg',
           tags: [],
           techIcons: [
             { name: 'Laravel 12', icon: 'laravel' },
@@ -474,6 +478,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
           subtitle: 'Informational & registration landing page for a live event',
           description:
             'Landing page built for the live masterclass Gobierna tus macros, focused on teaching how to calculate macronutrients and build balanced meals for fat loss or muscle gain.',
+          image: '/proyectos/masterclass.png',
           tags: [],
           techIcons: [
             { name: 'React 19', icon: 'react' },
@@ -493,6 +498,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
             'Comprehensive POS, Kitchen, Delivery & Analytics Management System',
           description:
             'Real-time full-stack platform for restaurant operations: order management, kitchen and delivery dispatch, cash register control, admin dashboard with sales charts, PDF/Excel report exports, and secure authentication.',
+          image: '/proyectos/pizzeria.png',
           tags: [],
           techIcons: [
             { name: 'React 19', icon: 'react' },

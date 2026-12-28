@@ -5,6 +5,7 @@ import { getPortfolioContent } from '../data/portfolioData';
 import type { Certification } from '../types/portfolio';
 import { AwsDataBadge } from './AwsDataBadge';
 import { Section } from './Section';
+import { TiltCard } from './TiltCard';
 
 type PreviewState =
   | { type: 'badge'; cert: Certification }
@@ -34,7 +35,10 @@ export const EducationSection = () => {
       meta={educationSection.meta}
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <article className="rounded-lg border border-line bg-surface/60 p-6 sm:p-8">
+        <TiltCard
+          maxTilt={4}
+          className="rounded-lg border border-line bg-surface/60 p-6 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)] sm:p-8"
+        >
           <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
             {educationSection.formationHeading}
           </h3>
@@ -68,9 +72,12 @@ export const EducationSection = () => {
               </li>
             ))}
           </ul>
-        </article>
+        </TiltCard>
 
-        <article className="rounded-lg border border-line bg-surface/60 p-6 sm:p-8">
+        <TiltCard
+          maxTilt={4}
+          className="rounded-lg border border-line bg-surface/60 p-6 hover:border-line-hover hover:bg-surface hover:shadow-[0_0_50px_-24px_rgba(37,99,235,0.45)] sm:p-8"
+        >
           <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
             {educationSection.certificationsHeading}
           </h3>
@@ -152,7 +159,7 @@ export const EducationSection = () => {
               </li>
             ))}
           </ul>
-        </article>
+        </TiltCard>
       </div>
 
       {preview && (

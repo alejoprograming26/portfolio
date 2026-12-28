@@ -1,7 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, WhatsappIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
 import { getPortfolioContent } from '../data/portfolioData';
+
+const Hero3DScene = lazy(() =>
+  import('./Hero3DScene').then((mod) => ({ default: mod.Hero3DScene })),
+);
 
 export const HeroSection = () => {
   const { lang } = useLanguage();
@@ -15,85 +20,90 @@ export const HeroSection = () => {
         aria-hidden="true"
       />
 
-      <div className="relative py-14 sm:py-20 lg:py-24">
-        <div className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1">
-          <span
-            className="status-pulse h-1.5 w-1.5 rounded-full bg-green"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-[11px] text-muted">
-            {profile.status}
-          </span>
-        </div>
-
-        <h1
-          className="reveal mt-6 max-w-3xl text-[clamp(2.75rem,7.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-fg"
-          style={{ animationDelay: '40ms' }}
-        >
-          <span className="block">{profile.name}</span>
-          <span className="mt-1 block text-[0.62em] font-medium tracking-[-0.02em] text-aurora">
-            {profile.role}
-          </span>
-        </h1>
-
-        <p
-          className="reveal mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base"
-          style={{ animationDelay: '80ms' }}
-        >
-          {profile.subtitle}
-        </p>
-
-        <div
-          className="reveal mt-8 flex flex-wrap items-center gap-2.5"
-          style={{ animationDelay: '120ms' }}
-        >
-          <a
-            href="#proyectos"
-            className="group inline-flex h-9 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-canvas transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.55)]"
+      <div className="relative grid grid-cols-1 items-center gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-6 lg:py-20">
+        <div className="lg:col-span-7">
+          <h1
+            className="reveal max-w-3xl text-[clamp(2.5rem,5.2vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-fg"
+            style={{ animationDelay: '40ms' }}
           >
-            {hero.viewProjects}
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-              strokeWidth={1.5}
-            />
-          </a>
+            <span className="block">{profile.name}</span>
+            <span className="mt-1 block text-[0.62em] font-medium tracking-[-0.02em] text-aurora">
+              {profile.role}
+            </span>
+          </h1>
 
-          <a
-            href="#contacto"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-canvas px-4 text-[13px] text-fg transition-colors duration-200 hover:border-line-hover hover:bg-surface"
+          <p
+            className="reveal mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base"
+            style={{ animationDelay: '80ms' }}
           >
-            {hero.contact}
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-          </a>
+            {profile.subtitle}
+          </p>
 
-          <div className="flex items-center gap-2.5 sm:ml-1">
+          <div
+            className="reveal mt-8 flex flex-wrap items-center gap-2.5"
+            style={{ animationDelay: '120ms' }}
+          >
             <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
-              aria-label="GitHub"
+              href="#proyectos"
+              className="group inline-flex h-9 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-canvas transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.55)]"
             >
-              <GithubIcon className="h-4 w-4" />
+              {hero.viewProjects}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.5}
+              />
             </a>
 
             <a
-              href={profile.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
-              aria-label="WhatsApp"
+              href="#contacto"
+              className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-canvas px-4 text-[13px] text-fg transition-colors duration-200 hover:border-line-hover hover:bg-surface"
             >
-              <WhatsappIcon className="h-4 w-4" />
+              {hero.contact}
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </a>
+
+            <div className="flex items-center gap-2.5 sm:ml-1">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
+                aria-label="GitHub"
+              >
+                <GithubIcon className="h-4 w-4" />
+              </a>
+
+              <a
+                href={profile.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors duration-200 hover:border-line-hover hover:bg-surface hover:text-fg"
+                aria-label="WhatsApp"
+              >
+                <WhatsappIcon className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <div
+            className="reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
+            style={{ animationDelay: '160ms' }}
+          >
+            <span>{profile.specialty}</span>
           </div>
         </div>
 
-        <div
-          className="reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted"
-          style={{ animationDelay: '160ms' }}
-        >
-          <span>{profile.specialty}</span>
+        <div className="reveal lg:col-span-5" style={{ animationDelay: '120ms' }}>
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="h-[260px] w-full sm:h-[320px] lg:h-[370px]"
+              />
+            }
+          >
+            <Hero3DScene />
+          </Suspense>
         </div>
       </div>
     </section>
