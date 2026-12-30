@@ -15,7 +15,7 @@ function PortfolioLayout() {
   const content = getPortfolioContent(lang);
 
   return (
-    <div className="relative isolate min-h-screen text-fg">
+    <div className="relative isolate min-h-screen overflow-x-clip text-fg">
       <Aurora />
 
       <a

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Image as ImageIcon, X } from 'lucide-react';
 import { useLanguage } from '../context/useLanguage';
 import { getPortfolioContent } from '../data/portfolioData';
@@ -162,49 +163,51 @@ export const EducationSection = () => {
         </TiltCard>
       </div>
 
-      {preview && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={preview.cert.name}
-          onClick={() => setPreview(null)}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-        >
+      {preview &&
+        createPortal(
           <div
-            onClick={(event) => event.stopPropagation()}
-            className={`relative flex w-full flex-col items-center rounded-xl border border-line bg-surface p-6 text-center shadow-2xl ${
-              preview.type === 'image' ? 'max-w-2xl' : 'max-w-xs'
-            }`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={preview.cert.name}
+            onClick={() => setPreview(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
-            <button
-              type="button"
-              onClick={() => setPreview(null)}
-              aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
-              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface/90 text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className={`relative flex max-h-[90dvh] w-full flex-col items-center overflow-y-auto rounded-xl border border-line bg-surface p-4 text-center shadow-2xl sm:p-6 ${
+                preview.type === 'image' ? 'max-w-2xl' : 'max-w-xs'
+              }`}
             >
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+              <button
+                type="button"
+                onClick={() => setPreview(null)}
+                aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface/90 text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
 
-            {preview.type === 'badge' ? (
-              <AwsDataBadge
-                lang={lang}
-                className="mt-2 h-52 w-52 sm:h-60 sm:w-60"
-              />
-            ) : (
-              <img
-                src={preview.cert.image}
-                alt={`${educationSection.certificateAltPrefix} ${preview.cert.name}`}
-                className="mt-2 max-h-[70vh] w-full rounded-md border border-line object-contain"
-              />
-            )}
+              {preview.type === 'badge' ? (
+                <AwsDataBadge
+                  lang={lang}
+                  className="mt-2 h-52 w-52 sm:h-60 sm:w-60"
+                />
+              ) : (
+                <img
+                  src={preview.cert.image}
+                  alt={`${educationSection.certificateAltPrefix} ${preview.cert.name}`}
+                  className="mt-2 max-h-[70dvh] w-full rounded-md border border-line object-contain"
+                />
+              )}
 
-            <h4 className="mt-4 text-sm font-medium text-fg">
-              {preview.cert.name}
-            </h4>
-            <p className="mt-1 text-xs text-muted">{preview.cert.issuer}</p>
-          </div>
-        </div>
-      )}
+              <h4 className="mt-4 text-sm font-medium text-fg">
+                {preview.cert.name}
+              </h4>
+              <p className="mt-1 text-xs text-muted">{preview.cert.issuer}</p>
+            </div>
+          </div>,
+          document.body,
+        )}
     </Section>
   );
 };

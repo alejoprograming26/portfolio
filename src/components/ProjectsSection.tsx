@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, Image as ImageIcon, Maximize2, X } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
@@ -178,44 +179,46 @@ export const ProjectsSection = () => {
         ))}
       </div>
 
-      {selectedProject?.image && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProject.title}
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-        >
+      {selectedProject?.image &&
+        createPortal(
           <div
-            onClick={(event) => event.stopPropagation()}
-            className="relative flex w-full max-w-3xl flex-col items-center rounded-xl border border-line bg-surface p-6 text-center shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedProject.title}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
-              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface/90 text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className="relative flex max-h-[90dvh] w-full max-w-3xl flex-col items-center overflow-y-auto rounded-xl border border-line bg-surface p-4 text-center shadow-2xl sm:p-6"
             >
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface/90 text-muted transition-colors duration-200 hover:border-line-hover hover:text-fg"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
 
-            <img
-              src={selectedProject.image}
-              alt={selectedProject.title}
-              className="mt-2 max-h-[75vh] w-full rounded-md border border-line object-contain"
-            />
+              <img
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                className="mt-2 max-h-[70dvh] w-full rounded-md border border-line object-contain"
+              />
 
-            <h4 className="mt-4 text-sm font-medium text-fg">
-              {selectedProject.title}
-            </h4>
-            {selectedProject.subtitle && (
-              <p className="mt-1 text-xs text-muted">
-                {selectedProject.subtitle}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+              <h4 className="mt-4 text-sm font-medium text-fg">
+                {selectedProject.title}
+              </h4>
+              {selectedProject.subtitle && (
+                <p className="mt-1 text-xs text-muted">
+                  {selectedProject.subtitle}
+                </p>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </Section>
   );
 };
