@@ -27,7 +27,7 @@ function PortfolioLayout() {
 
       <Navbar />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-5 pt-16 sm:px-8">
         <main id="contenido">
           <HeroSection />
           <TechStackSection />

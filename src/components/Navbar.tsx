@@ -63,7 +63,7 @@ export const Navbar = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
         scrolled || open
           ? 'border-line/70 bg-canvas/55 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)]'
           : 'border-transparent bg-transparent backdrop-blur-none'
