@@ -25,16 +25,16 @@
 
   :root[data-theme="light"] {
     color-scheme: light;
-    --color-canvas: #fafafa;
-    --color-band: #f4f4f5;
+    --color-canvas: #e6ecf5;
+    --color-band: #dbe3ef;
     --color-surface: #ffffff;
-    --color-surface-hover: #f4f4f5;
-    --color-line: #e4e4e7;
-    --color-line-hover: #a1a1aa;
+    --color-surface-hover: #f1f5f9;
+    --color-line: #cbd5e1;
+    --color-line-hover: #64748b;
     --color-fg: #09090b;
-    --color-muted: #52525b;
-    --color-accent: #2563eb;
-    --color-accent-soft: #1d4ed8;
+    --color-muted: #334155;
+    --color-accent: #1d4ed8;
+    --color-accent-soft: #1e40af;
     --color-green: #059669;
   }
 
@@ -99,9 +99,9 @@
 :root[data-theme="light"] .ambient-blue {
   background: radial-gradient(
     ellipse at center,
-    rgba(37, 99, 235, 0.1) 0%,
-    rgba(37, 99, 235, 0.03) 42%,
-    transparent 72%
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(59, 130, 246, 0.1) 45%,
+    transparent 74%
   );
 }
 
@@ -131,6 +131,27 @@
     rgba(59, 130, 246, 0.18),
     transparent 70%
   );
+}
+
+:root[data-theme="light"] .tilt-card {
+  background-color: #ffffff;
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.12),
+    0 2px 6px -1px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .tilt-card:hover {
+  box-shadow:
+    0 16px 34px -8px rgba(37, 99, 235, 0.22),
+    0 6px 14px -3px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle elevation for inner cards, pills, and buttons in light mode */
+:root[data-theme="light"] article.rounded-lg,
+:root[data-theme="light"] li.rounded-lg {
+  box-shadow:
+    0 3px 10px -2px rgba(15, 23, 42, 0.08),
+    0 1px 3px 0 rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .tilt-spotlight {
@@ -222,7 +243,7 @@
 }
 
 :root[data-theme="light"] .aurora-glow {
-  opacity: 0.28;
+  opacity: 0.56;
 }
 
 @keyframes aurora-drift {
@@ -241,7 +262,11 @@
 
 @media (max-width: 640px) {
   .aurora-glow {
-    opacity: 0.35;
+    opacity: 0.62;
+  }
+
+  :root[data-theme="light"] .aurora-glow {
+    opacity: 0.65;
   }
 }
 

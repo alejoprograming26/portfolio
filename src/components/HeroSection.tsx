@@ -13,7 +13,7 @@ export const HeroSection = () => {
   const { profile, hero } = getPortfolioContent(lang);
 
   return (
-    <section id="inicio" className="relative overflow-hidden">
+    <section id="inicio" className="relative">
       {/* Focused blue halo behind the headline */}
       <div
         className="ambient-blue pointer-events-none absolute left-1/2 top-[-18rem] h-[34rem] w-[48rem] -translate-x-1/2 opacity-50"

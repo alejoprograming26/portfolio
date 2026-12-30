@@ -320,7 +320,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
           id: 'cert-1',
           year: '01',
           name: 'Diseño Gráfico',
-          issuer: 'Cemprroza',
+          issuer: 'Cemproza',
           image: '/certificados/diseno.jpg',
         },
         {
@@ -548,7 +548,7 @@ const CONTENT: Record<Language, PortfolioContent> = {
           id: 'cert-1',
           year: '01',
           name: 'Graphic Design',
-          issuer: 'Cemprroza',
+          issuer: 'Cemproza',
           image: '/certificados/diseno.jpg',
         },
         {
