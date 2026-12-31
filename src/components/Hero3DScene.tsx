@@ -46,11 +46,12 @@ export const Hero3DScene = () => {
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.z = 5.85;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDpr = window.innerWidth < 640 ? 1.5 : 2;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
-    const colors = getThemeColors();
+    let currentColors = getThemeColors();
     const root = new THREE.Group();
     scene.add(root);
 
@@ -98,10 +99,10 @@ export const Hero3DScene = () => {
     }
 
     // 3. Individual node meshes so each one pops in smoothly from 0 -> 1
-    const nodeGeo = new THREE.SphereGeometry(0.052, 12, 12);
-    const seedMat = new THREE.MeshBasicMaterial({ color: colors.seed });
+    const nodeGeo = new THREE.SphereGeometry(0.052, 8, 8);
+    const seedMat = new THREE.MeshBasicMaterial({ color: currentColors.seed });
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: colors.node,
+      color: currentColors.node,
       transparent: true,
       opacity: 0.92,
     });
@@ -115,9 +116,9 @@ export const Hero3DScene = () => {
     });
 
     // Subtle halo ring around the initial seed node
-    const seedRingGeo = new THREE.RingGeometry(0.095, 0.125, 32);
+    const seedRingGeo = new THREE.RingGeometry(0.095, 0.125, 24);
     const seedRingMat = new THREE.MeshBasicMaterial({
-      color: colors.pulse,
+      color: currentColors.pulse,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.55,
@@ -135,9 +136,9 @@ export const Hero3DScene = () => {
     edgeGeo.setDrawRange(0, 0);
 
     const edgeMat = new THREE.LineBasicMaterial({
-      color: colors.edge,
+      color: currentColors.edge,
       transparent: true,
-      opacity: colors.edgeOpacity,
+      opacity: currentColors.edgeOpacity,
     });
     const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
     root.add(edgeLines);
@@ -151,8 +152,8 @@ export const Hero3DScene = () => {
       new THREE.BufferAttribute(pulsePositions, 3),
     );
     const pulseMat = new THREE.PointsMaterial({
-      color: colors.pulse,
-      size: colors.nodeSize,
+      color: currentColors.pulse,
+      size: currentColors.nodeSize,
       transparent: true,
       opacity: 0.95,
       sizeAttenuation: true,
@@ -230,14 +231,14 @@ export const Hero3DScene = () => {
 
     // Sync colors on light/dark theme toggle
     const themeObserver = new MutationObserver(() => {
-      const next = getThemeColors();
-      seedMat.color.setHex(next.seed);
-      nodeMat.color.setHex(next.node);
-      edgeMat.color.setHex(next.edge);
-      edgeMat.opacity = next.edgeOpacity;
-      pulseMat.color.setHex(next.pulse);
-      pulseMat.size = next.nodeSize;
-      seedRingMat.color.setHex(next.pulse);
+      currentColors = getThemeColors();
+      seedMat.color.setHex(currentColors.seed);
+      nodeMat.color.setHex(currentColors.node);
+      edgeMat.color.setHex(currentColors.edge);
+      edgeMat.opacity = currentColors.edgeOpacity;
+      pulseMat.color.setHex(currentColors.pulse);
+      pulseMat.size = currentColors.nodeSize;
+      seedRingMat.color.setHex(currentColors.pulse);
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -289,7 +290,7 @@ export const Hero3DScene = () => {
 
       posAttr.needsUpdate = true;
       edgeGeo.setDrawRange(0, activeEdges * 2);
-      edgeMat.opacity = getThemeColors().edgeOpacity * fadeFactor;
+      edgeMat.opacity = currentColors.edgeOpacity * fadeFactor;
 
       return activeEdges;
     };
@@ -297,9 +298,14 @@ export const Hero3DScene = () => {
     let frameId = 0;
     let elapsed = 0;
     let lastTime = performance.now();
+    let isVisible = true;
     const tmpVec = new THREE.Vector3();
 
     const renderFrame = (now: number) => {
+      if (!isVisible) {
+        frameId = 0;
+        return;
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       elapsed += dt;
@@ -366,6 +372,19 @@ export const Hero3DScene = () => {
       frameId = window.requestAnimationFrame(renderFrame);
     };
 
+    // Pause animation loop when scrolled out of view to free GPU/CPU
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !reducedMotion && frameId === 0) {
+          lastTime = performance.now();
+          frameId = window.requestAnimationFrame(renderFrame);
+        }
+      },
+      { threshold: 0.05 },
+    );
+    visibilityObserver.observe(container);
+
     if (reducedMotion) {
       updateNetworkAtProgress(1, 1);
       pulseGeo.setDrawRange(0, 0);
@@ -377,6 +396,7 @@ export const Hero3DScene = () => {
 
     return () => {
       window.cancelAnimationFrame(frameId);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       themeObserver.disconnect();
       container.removeEventListener('pointermove', onPointerMove);

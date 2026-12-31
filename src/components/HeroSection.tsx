@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, WhatsappIcon } from './BrandIcons';
 import { useLanguage } from '../context/useLanguage';
@@ -11,6 +11,25 @@ const Hero3DScene = lazy(() =>
 export const HeroSection = () => {
   const { lang } = useLanguage();
   const { profile, hero } = getPortfolioContent(lang);
+  const [mount3D, setMount3D] = useState(false);
+
+  // Defer WebGL chunk loading until after first paint/idle so FCP, LCP, and TBT stay fast.
+  useEffect(() => {
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof idleWindow.requestIdleCallback === 'function') {
+      const id = idleWindow.requestIdleCallback(() => setMount3D(true), {
+        timeout: 1200,
+      });
+      return () => idleWindow.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(() => setMount3D(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <section id="inicio" className="relative">
@@ -88,16 +107,23 @@ export const HeroSection = () => {
         </div>
 
         <div className="reveal lg:col-span-5" style={{ animationDelay: '120ms' }}>
-          <Suspense
-            fallback={
-              <div
-                aria-hidden="true"
-                className="h-[260px] w-full sm:h-[320px] lg:h-[370px]"
-              />
-            }
-          >
-            <Hero3DScene />
-          </Suspense>
+          {mount3D ? (
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="h-[260px] w-full sm:h-[320px] lg:h-[370px]"
+                />
+              }
+            >
+              <Hero3DScene />
+            </Suspense>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="h-[260px] w-full sm:h-[320px] lg:h-[370px]"
+            />
+          )}
         </div>
       </div>
     </section>
