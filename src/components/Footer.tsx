@@ -69,11 +69,6 @@ export const Footer = () => {
 
   return (
     <footer id="contacto" className="relative overflow-hidden py-12 sm:py-20">
-      <div
-        className="ambient-blue pointer-events-none absolute -bottom-52 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 opacity-50"
-        aria-hidden="true"
-      />
-
       <div className="relative">
         <SectionHeader
           index="05"
