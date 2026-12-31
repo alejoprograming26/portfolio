@@ -118,12 +118,17 @@
 
 /* 3D card tilt and cursor-following spotlight */
 .tilt-card {
-  transform-style: preserve-3d;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease,
     border-color 200ms ease,
     box-shadow 200ms ease;
-  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
 }
 
 .tilt-spotlight {
@@ -263,8 +268,15 @@
 }
 
 @media (max-width: 640px) {
+  .aurora {
+    bottom: auto;
+    height: 100lvh;
+  }
+
   .aurora-glow {
     opacity: 0.62;
+    animation: none;
+    will-change: auto;
   }
 
   :root[data-theme="light"] .aurora-glow {
